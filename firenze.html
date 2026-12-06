@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Avventura a Firenze</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.where{margin:12px 0 4px;padding:10px 12px;border:2.5px dashed var(--ink);border-radius:14px;background:var(--card);font-size:.95rem;line-height:1.4}.where b{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:8px;background:var(--brick);color:#fff;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}</style></head><body><title>Avventura a Firenze</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -395,13 +395,13 @@ function puzzleGame(c){return {id:c.id,name:c.name,desc:c.desc,play(){
 
 const SITE={key:"firenze",lat:43.7700,lon:11.2545,diploma:"Esploratore di Firenze",diplomaText:"Hai attraversato il Rinascimento: dai quadri degli Uffizi al Gigante di Michelangelo.",schema:true,riverName:"Arno",riverLabel:[34,150],river:[[-10,122],[50,132],[100,144],[135,152],[190,166],[250,178],[310,186]],marks:[{n:"Duomo",lat:43.7731,lon:11.2560,pos:[190,64],dx:8,dy:3,a:"start"},{n:"Piazza della Signoria",lat:43.7696,lon:11.2556,pos:[160,86],dx:-8,dy:3,a:"end"}]};
 const STOPS=[
- {n:"Gli Uffizi",short:"Uffizi",pos:[175,110],lab:[-14,3,"end"],lat:43.7685,lon:11.2556,scene:"sky sun uffizi",snd:"gong",
+ {n:"Gli Uffizi",short:"Uffizi",where:"Fuori, nel piazzale tra Piazza della Signoria e l'Arno. Se siete già dentro, ascoltatela salendo lo scalone: la visita comincia dal secondo piano.",pos:[175,110],lab:[-14,3,"end"],lat:43.7685,lon:11.2556,scene:"sky sun uffizi",snd:"gong",
   t:"Benvenuto a Firenze, esploratore! Davanti a te c'è uno dei musei più famosi del mondo: la Galleria degli Uffizi. Il nome è buffo, ma ha un motivo: nel 1560 il duca Cosimo primo de' Medici fece costruire questo palazzo per metterci gli uffici del governo. Uffizi, nel fiorentino di una volta, vuol dire proprio uffici!\nL'architetto fu Giorgio Vasari. Ai piani alti i Medici sistemarono le loro collezioni: quadri, statue, armature, oggetti curiosi. E l'ultima dei Medici, Anna Maria Luisa, nel 1737 decise che tutti questi tesori dovevano restare a Firenze per sempre, per tutti.",
   f:"Guarda le nicchie lungo il cortile: ci sono le statue di fiorentini famosi. Riesci a trovare Leonardo da Vinci e Galileo Galilei?",
   q:"Che cosa c'era, all'inizio, nel palazzo degli Uffizi?",o:["Gli uffici del governo","Una scuola di pittura","Le stalle dei cavalli","Un mercato del pesce"],a:0,
   dq:"Chi erano i Medici, e come facevano a essere così ricchi?",
   da:"Erano una famiglia di banchieri: prestavano soldi a re, papi e mercanti di tutta Europa. Con quella ricchezza governarono Firenze per quasi tre secoli, e pagarono tantissimi artisti."},
- {n:"Venere e la Primavera",short:"Botticelli",pos:[218,118],lab:[0,-14],lat:43.7679,lon:11.2558,scene:"venus",snd:"splash",
+ {n:"Venere e la Primavera",short:"Botticelli",where:"Secondo piano, lungo il primo corridoio: seguite i cartelli \"Botticelli\". Sono le sale più affollate: mettetevi di lato e aspettate un varco davanti alla Venere.",pos:[218,118],lab:[0,-14],lat:43.7679,lon:11.2558,scene:"venus",snd:"splash",
   viz:{type:"hotspots",title:"Dentro il quadro",d:"Questo è un disegno semplificato a fumetto: davanti al quadro vero, ritrova gli stessi personaggi.",svg:()=>K.draw("venus"),pts:[
     {x:160,y:58,t:"Venere",d:"La dea della bellezza nasce dal mare, già grande, con lunghissimi capelli d'oro."},
     {x:52,y:30,t:"I venti",d:"Zefiro, il vento di primavera, soffia insieme a una compagna e spinge la conchiglia verso la riva."},
@@ -413,13 +413,13 @@ const STOPS=[
   q:"Su che cosa arriva Venere, nel quadro di Botticelli?",o:["Su una grande conchiglia","Su una barca d'oro","Sul dorso di un delfino","Su una nuvola"],a:0,
   dq:"Che differenza c'è tra un affresco e un quadro su tela o su tavola?",
   da:"L'affresco si dipinge direttamente sul muro, sull'intonaco ancora fresco: per questo si chiama così. Un quadro invece si dipinge su una tela o su una tavola di legno, e si può spostare. La Venere è dipinta su tela."},
- {n:"La sala dei campioni",short:"Campioni",pos:[185,139],lab:[14,3,"start"],lat:43.7675,lon:11.2552,scene:"medusa",snd:"sparkle",
+ {n:"La sala dei campioni",short:"Campioni",where:"Leonardo è nella sala A35, Michelangelo con il Tondo Doni nella sala A38: tutte e due al secondo piano, dopo Botticelli. La Medusa di Caravaggio è al primo piano, verso la fine della visita.",pos:[185,139],lab:[14,3,"start"],lat:43.7675,lon:11.2552,scene:"medusa",snd:"sparkle",
   t:"Gli Uffizi sono come una squadra di campioni dell'arte. C'è Leonardo da Vinci con l'Annunciazione, dipinta quando era poco più che un ragazzo. C'è Michelangelo con il Tondo Doni, un quadro rotondo con una cornice d'oro intagliata: è l'unico quadro su tavola che Michelangelo abbia finito e che sia arrivato fino a noi. E c'è Raffaello, con i suoi ritratti delicati.\nPoi arriva Caravaggio con la Medusa: una testa con i serpenti al posto dei capelli, dipinta su uno scudo rotondo, con la bocca spalancata in un urlo. Secondo il mito, chi guardava Medusa negli occhi diventava di pietra. Tranquillo: con quella dipinta non succede!",
   f:"Davanti al Tondo Doni guarda la cornice: tra le decorazioni spuntano cinque teste. Riesci a contarle tutte?",
   q:"Che cosa succedeva, secondo il mito, a chi guardava Medusa negli occhi?",o:["Diventava di pietra","Diventava invisibile","Si addormentava per cent'anni","Si trasformava in serpente"],a:0,
   dq:"Leonardo, Michelangelo e Raffaello vissero nello stesso periodo. Come si chiama quell'epoca?",
   da:"Il Rinascimento: un periodo, tra il Quattrocento e il Cinquecento, in cui arte e scienza rinacquero guardando agli antichi Greci e Romani. Firenze ne fu la capitale."},
- {n:"Il corridoio segreto",short:"Ponte Vecchio",pos:[135,153],lab:[-14,3,"end"],lat:43.7680,lon:11.2531,scene:"pontevecchio",snd:"coin",
+ {n:"Il corridoio segreto",short:"Ponte Vecchio",where:"Ancora dentro gli Uffizi: al secondo piano, nel corridoio corto che guarda l'Arno, affacciatevi alle finestre. Si vedono il Ponte Vecchio e, sopra le botteghe, il Corridoio Vasariano. Per entrare nel corridoio serve una prenotazione a parte.",pos:[135,153],lab:[-14,3,"end"],lat:43.7680,lon:11.2531,scene:"pontevecchio",snd:"coin",
   viz:{type:"compare",title:"Macellai o orafi?",la:"Prima del 1593",lb:"Oggi",d:"Sposta il cursore: le botteghe di carne lasciano il posto a quelle dei gioielli.",a:()=>K.draw("pontevecchio:carne"),b:()=>K.draw("pontevecchio:oro")},
   t:"Dagli Uffizi parte un corridoio segreto, sopraelevato, lungo circa un chilometro: il Corridoio Vasariano. Passa sopra le case, attraversa l'Arno sopra il Ponte Vecchio e arriva fino a Palazzo Pitti. Vasari lo costruì nel 1565 in soli cinque mesi, così i Medici potevano andare da casa all'ufficio senza mescolarsi alla folla.\nSul Ponte Vecchio, una volta, c'erano le botteghe dei macellai. Ma la puzza arrivava fino al corridoio del duca! Così nel 1593 Ferdinando primo li mandò via e al loro posto mise gli orafi. E ancora oggi il ponte è pieno di vetrine di gioielli.",
   f:"Guarda sopra le botteghe: la fila di finestre è il corridoio. Riesci a seguirlo con gli occhi fino all'altra riva?",
@@ -559,7 +559,7 @@ function renderStop(){
   $("vGiro").innerHTML=`<div class="wrap">
     <p class="eyebrow">Tappa ${R[i]} di VIII</p>
     <h1>${esc(s.n)}</h1>
-    <div class="scene">${scene(s.scene)}</div>
+    <div class="scene">${scene(s.scene)}</div>${s.where?`<div class="where"><b>Dove trovarlo</b> ${esc(s.where)}</div>`:""}
     <div class="row"><button class="main" id="say">Ascolta il racconto</button><button id="snd">Fai il suono</button></div>
     <div class="talk"><div class="mascot">${MASCOT.ok}<span>Marzocchino</span></div><div class="balloon">${s.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
     <div class="box fact"><div class="mini">${MASCOT.wow}</div><h2>Occhio da esploratore</h2><p>${esc(s.f)}</p></div>
