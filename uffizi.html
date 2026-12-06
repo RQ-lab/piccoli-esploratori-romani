@@ -1,4 +1,10 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.where{margin:12px 0 4px;padding:10px 12px;border:2.5px dashed var(--ink);border-radius:14px;background:var(--card);font-size:.95rem;line-height:1.4}.where b{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:8px;background:var(--brick);color:#fff;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}</style></head><body><title>Avventura agli Uffizi</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.where{margin:12px 0 4px;padding:10px 12px;border:2.5px dashed var(--ink);border-radius:14px;background:var(--card);font-size:.95rem;line-height:1.4}.where b{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:8px;background:var(--brick);color:#fff;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}#miniMap,#area{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+#miniMap text,#area text{font-family:var(--display);font-size:9px;fill:var(--ink)}
+#miniMap .stop text{text-anchor:middle;font-size:8px}
+#miniMap .stop.done text{fill:var(--on-sun)}
+#miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
+</style></head><body><title>Avventura agli Uffizi</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -355,9 +361,10 @@ function drawMap(){
    <g transform="translate(280 26)"><path d="M0-14L5 5 0 2-5 5z" fill="var(--ink)"/><text y="-17" text-anchor="middle">N</text></g>
    ${SITE.schema?`<text x="10" y="242" class="lbl" style="text-anchor:start">Mappa schematica, non in scala</text>`:`<path d="M12 240h${(m*k).toFixed(1)}" stroke="var(--ink)" stroke-width="2"/><text x="12" y="235">${m} metri</text>`}
    ${SITE.mapSvg||""}${(SITE.river||[]).length?`<path d="M${SITE.river.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="var(--water)" stroke-opacity=".35" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><text class="lbl" x="${SITE.riverLabel[0]}" y="${SITE.riverLabel[1]}" style="fill:var(--water);font-style:italic">${SITE.riverName}</text>`:""}${(SITE.marks||[]).map(q=>{const [x,y]=q.pos||xy(q.lat,q.lon);return `<circle cx="${x}" cy="${y}" r="4" style="fill:var(--soft);stroke:none"/><text class="lbl" x="${x+q.dx}" y="${y+q.dy}" style="text-anchor:${q.a||"middle"}">${q.n}</text>`}).join("")}${STOPS.map((s,i)=>`<text class="lbl" x="${(pts[i][0]+(s.lab?s.lab[0]:0)).toFixed(1)}" y="${(pts[i][1]+(s.lab?s.lab[1]:(i%2?-14:20))).toFixed(1)}" style="text-anchor:${s.lab&&s.lab[2]||"middle"}">${esc(s.short)}</text>`).join("")}
-   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
+   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""} ${i===st.cur?"cur":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
    ${me?`<circle id="meHalo" cx="${me.x}" cy="${me.y}" r="9"/><circle id="me" cx="${me.x}" cy="${me.y}" r="5.5"/>`:""}`;
   $("map").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}});
+  if($("miniMap")){$("miniMap").innerHTML=$("map").innerHTML;$("miniMap").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}})}
 }
 function onPos(p){
   const la=p.coords.latitude,lo=p.coords.longitude,c=Math.cos(la*Math.PI/180),{xy}=mapProj(),[x,y]=xy(la,lo);
@@ -682,6 +689,7 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}" aria-label="Tappa ${R[j]}: ${esc(s.short)}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg></details></div>
     <p class="eyebrow">Tappa ${R[i]} di ${R[STOPS.length-1]}</p>
     <h1>${esc(s.n)}</h1>
     <div class="scene">${scene(s.scene)}</div>${s.where?`<div class="where"><b>Dove trovarlo</b> ${esc(s.where)}</div>`:""}
@@ -700,6 +708,7 @@ function renderStop(){
       <label class="filebtn"><input type="file" accept="image/*" id="fotoIn" hidden>Aggiungi una foto</label><p class="msg" id="fotoMsg"></p><div class="thumbs" id="fotoList"></div></div>
     <div class="row">${i>0?'<button id="prev">Indietro</button>':""}<button id="next" class="main">${i<STOPS.length-1?"Prossima tappa":"Vai all'album"}</button></div>
   </div>`;
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.j));{const c=$("chips"),o=c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2}$("miniBox").ontoggle=()=>{st.mini=$("miniBox").open;save()};drawMap();
   $("say").onclick=e=>speak(i,e.currentTarget);
   $("snd").onclick=()=>{sound(s.snd);burst(ONO[s.snd]||"BOOM!",$("vGiro").querySelector(".scene"))};
   vz.forEach((v,j)=>renderViz(v,$("viz"+j)));
