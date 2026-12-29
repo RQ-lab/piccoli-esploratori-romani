@@ -659,7 +659,7 @@ function renderAlbum(){
       <label class="small" for="ghTok">Chiave di caricamento (la crei tu su GitHub, e resta solo su questo telefono)</label><input class="field" type="password" id="ghTok" autocomplete="off" placeholder="Incolla qui la chiave">
       <div class="row"><button id="fotoUp">Carica le foto sul sito</button></div><p class="msg" id="fotoUpMsg"></p>`:""}</div>
     ${all?`<div class="box diploma"><p class="eyebrow">${gold?"Diploma d'oro":"Diploma"}</p><h2>${esc(SITE.diploma)}</h2><p>${esc(SITE.diplomaText)}${gold?" E hai vinto tutte le sfide!":""}</p></div>`:""}
-    ${HOME?'<p><a href="./" style="color:inherit;font-weight:700">Torna a tutti i tour di Roma</a></p>':""}
+    ${HOME?'<p><a href="./roma.html" style="color:inherit;font-weight:700">Torna a tutti i tour di Roma</a></p>':""}
     <div class="row"><button id="reset">Ricomincia da capo</button></div></div>`;
   fotoList($("fotoAlbum"),null);
   dbReady.then(fotoAll).then(a=>{if($("fotoCount"))$("fotoCount").textContent=a.length?"Su questo telefono ci sono "+a.length+" foto in tutto, "+a.filter(f=>f.site===SLUG).length+" di questo tour. Da caricare: "+a.filter(f=>!f.up).length+".":"Non hai ancora foto: aggiungile in fondo a ogni tappa."});
