@@ -1,4 +1,27 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Avventura alle Terme di Caracalla</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}#miniMap,#area{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+#miniMap text,#area text{font-family:var(--display);font-size:9px;fill:var(--ink)}
+#miniMap .stop text{text-anchor:middle;font-size:8px}
+#miniMap .stop.done text{fill:var(--on-sun)}
+#miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
+.sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
+</style></head><body><title>Avventura alle Terme di Caracalla</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -132,6 +155,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><a href="./roma.html">Roma</a> <span aria-hidden="true">›</span> <b aria-current="page">Terme di Caracalla</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden>
@@ -280,27 +304,27 @@ const STOPS=[
   dq:"I romani avevano inventato qualcosa che usiamo ancora nelle case moderne. Che cosa?",
   da:"Il riscaldamento a pavimento. Oggi sotto le piastrelle passano tubi di acqua calda invece dell'aria dei forni, ma l'idea è la stessa di duemila anni fa."},
  {n:"I sotterranei",short:"Sotterranei",x:215,y:165,scene:"under",snd:"cart",viz:VIZ.slope,
-  t:"Sotto le sale c'era una città nascosta: chilometri di gallerie, larghe abbastanza da far passare i carri. Qui lavoravano centinaia di persone, quasi tutte schiave, che nessun bagnante vedeva mai. Portavano la legna, tenevano accesi decine di forni e controllavano le tubature di piombo.\nL'acqua arrivava dall'Aqua Antoniniana, un ramo costruito apposta a partire dall'acquedotto dell'Aqua Marcia, e si raccoglieva in grandi cisterne. Tutto funzionò per oltre tre secoli, fino al 537, quando i Goti che assediavano Roma tagliarono gli acquedotti. Senz'acqua, le terme si spensero per sempre.",
+  t:"Sotto le sale c'era una città nascosta: chilometri di gallerie, larghe abbastanza da far passare i carri. Qui lavoravano centinaia di persone, quasi tutte schiave, che nessun bagnante vedeva mai. Portavano la legna, tenevano accesi decine di forni e controllavano le tubature di piombo.\nL'acqua arrivava dall'Acqua Antoniniana, un ramo costruito apposta a partire dall'acquedotto dell'Acqua Marcia, e si raccoglieva in grandi cisterne. Tutto funzionò per oltre tre secoli, fino al 537, quando i Goti che assediavano Roma tagliarono gli acquedotti. Senz'acqua, le terme si spensero per sempre.",
   f:"Nei sotterranei c'è anche un mitreo, un santuario del dio Mitra. Non sempre sono aperti: chiedi ai custodi.",
   q:"Dal 216 al 537: per quanti anni funzionarono le Terme?",o:["221","321","421","753"],a:1,
   dq:"Come fa l'acqua ad arrivare da sola in città, senza pompe e senza motori?",
   da:"Scende. Un acquedotto romano è un canale in leggerissima discesa, dalla sorgente fino alla città: basta la forza di gravità. La difficoltà era mantenere la pendenza giusta per decine di chilometri."}
 ];
-const ROM=[[216,"CCXVI","l'anno dell'inaugurazione"],[537,"DXXXVII","l'anno in cui le Terme si fermarono"],[1600,"MDC","i bagnanti che entravano insieme"],[58,"LVIII","i metri di lunghezza del frigidarium"],[35,"XXXV","i metri della cupola del caldarium"],[24,"XXIV","i metri di larghezza del frigidarium"],[1545,"MDXLV","l'anno in cui fu ritrovato il Toro Farnese"],[49,"XLIX","un numero trabocchetto, con due sottrazioni"]];
-const TIMELINE=[["Romolo fonda Roma, secondo la leggenda","753 a.C."],["Viene costruito l'acquedotto dell'Aqua Marcia","144 a.C."],["Caracalla inaugura le Terme","216"],["Aprono le Terme di Diocleziano, ancora più grandi","306"],["Cade l'Impero romano d'Occidente","476"],["I Goti tagliano gli acquedotti","537"],["Negli scavi riemerge il Toro Farnese","1545"],["Tra le rovine va in scena la prima opera lirica","1937"]];
+const ROM=[[216,"CCXVI","l'anno dell'inaugurazione"],[537,"DXXXVII","l'anno in cui le Terme si fermarono"],[1600,"MDC","i bagnanti che entravano insieme"],[58,"LVIII","i metri di lunghezza del frigidarium"],[35,"XXXV","i metri di diametro della cupola del caldarium"],[24,"XXIV","i metri di larghezza del frigidarium"],[1545,"MDXLV","l'anno in cui fu ritrovato il Toro Farnese"],[212,"CCXII","l'anno, più o meno, in cui cominciarono i lavori"]];
+const TIMELINE=[["Romolo fonda Roma, secondo la leggenda","753 a.C."],["Viene costruito l'acquedotto dell'Acqua Marcia","144 a.C."],["Caracalla inaugura le Terme","216"],["Aprono le Terme di Diocleziano, ancora più grandi","306"],["Cade l'Impero romano d'Occidente","476"],["I Goti tagliano gli acquedotti","537"],["Negli scavi riemerge il Toro Farnese","1545"],["Tra le rovine va in scena la prima opera lirica","1937"]];
 const MEM=[["Frigidarium","Sala fredda"],["Caldarium","Sala calda"],["Tepidarium","Sala tiepida"],["Natatio","Piscina"],["Apodyterium","Spogliatoio"],["Strigilis","Raschietto"],["Praefurnium","Forno"],["Hypocaustum","Fuoco sotto"]];
 const MATH=[
  ["Immagina che in un giorno entrino 6000 persone e che le Terme restino aperte 8 ore. Quante persone entrano, in media, ogni ora?",["480","600","750","800"],2,"6000 diviso 8 fa 750."],
- ["La natatio era lunga 50 metri e larga 22. Qual è la sua superficie?",["72 metri quadrati","144 metri quadrati","1100 metri quadrati","1500 metri quadrati"],2,"50 per 22 fa 1100 metri quadrati."],
+ ["La natatio, la grande piscina delle Terme, era lunga 50 metri e larga 22. Qual è la sua superficie?",["72 metri quadrati","144 metri quadrati","1100 metri quadrati","1500 metri quadrati"],2,"50 per 22 fa 1100 metri quadrati."],
  ["Si calcola che i forni bruciassero circa 10 tonnellate di legna al giorno. Quante in un anno di 365 giorni?",["365 tonnellate","3650 tonnellate","36 500 tonnellate","1000 tonnellate"],1,"10 per 365 fa 3650 tonnellate: un bosco intero."],
  ["Nel cantiere lavoravano circa 9000 operai. Se ognuno posava 100 mattoni al giorno, quanti mattoni si posavano ogni giorno?",["9100","90 000","900 000","9 000 000"],2,"9000 per 100 fa 900 000 mattoni al giorno."],
- ["Il caldarium era un cerchio largo 35 metri. Quanto è lunga, più o meno, la sua circonferenza? Ricorda: diametro per 3,14.",["Circa 70 metri","Circa 110 metri","Circa 350 metri","Circa 1225 metri"],1,"35 per 3,14 fa quasi 110 metri."]];
+ ["Il caldarium, la sala calda, era un cerchio largo 35 metri. Quanto è lunga, più o meno, la sua circonferenza? Ricorda: diametro per 3,14.",["Circa 70 metri","Circa 110 metri","Circa 350 metri","Circa 1225 metri"],1,"35 per 3,14 fa quasi 110 metri."]];
 const QUIZ=[
  ["Caracalla era un soprannome. Da dove veniva?",["Da un mantello con cappuccio che l'imperatore indossava","Dal nome di sua madre","Da una città della Gallia","Da un grido di battaglia"],0,"La caracalla era un mantello di origine gallica. Il suo vero nome era Marco Aurelio Antonino."],
  ["Le Terme aprirono nel 216 dopo Cristo. In quale secolo siamo?",["Primo","Secondo","Terzo","Quarto"],2,"Gli anni dal 201 al 300 formano il terzo secolo."],
  ["Che cosa significa la parola ipocausto?",["Acqua che scorre","Fuoco sotto","Sala rotonda","Aria fresca"],1,"Il calore dei forni passava sotto il pavimento."],
  ["Perché il caldarium aveva grandi finestre rivolte a sud-ovest?",["Per prendere il sole del pomeriggio","Per far uscire il fumo","Per vedere il Colosseo","Per ripararsi dal vento"],0,"Il sole aiutava i forni proprio nelle ore più affollate."],
- ["Da quale acquedotto arrivava l'acqua delle Terme?",["Dall'Aqua Marcia, con il ramo dell'Aqua Antoniniana","Dall'Acqua Vergine","Dall'Aqua Traiana","Dal Tevere, con le pompe"],0,"Il ramo fu costruito apposta per le Terme."],
+ ["Da quale acquedotto arrivava l'acqua delle Terme?",["Dall'Acqua Marcia, con il ramo dell'Acqua Antoniniana","Dall'Acqua Vergine","Dall'Acqua Traiana","Dal Tevere, con le pompe"],0,"Il ramo fu costruito apposta per le Terme."],
  ["Chi tagliò gli acquedotti di Roma nel 537?",["I Goti di Vitige","I Vandali","Gli Unni di Attila","I Galli di Brenno"],0,"Assediavano la città e volevano lasciarla senz'acqua."],
  ["Il Toro Farnese e l'Ercole Farnese furono trovati qui. Dove sono oggi?",["A Napoli, al Museo Archeologico Nazionale","A Roma, ai Musei Capitolini","A Parigi, al Louvre","A Firenze, agli Uffizi"],0,"Fanno parte della collezione Farnese, trasferita a Napoli nel Settecento."],
  ["Che cos'è il mitreo che si trova nei sotterranei?",["Un santuario del dio Mitra","Un magazzino per la legna","Una cisterna","Una palestra coperta"],0,"Il culto di Mitra si celebrava in ambienti sotterranei."],
@@ -406,8 +430,9 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details></div>
     <p class="eyebrow">Tappa ${R[i]} di VIII</p>
-    <h1>${esc(s.n)}</h1>
+    <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     <div class="scene">${scene(s.scene)}</div>
     <div class="row"><button class="main" id="say">Ascolta il racconto</button><button id="snd">Fai il suono</button></div>
     <div class="talk"><div class="mascot">${MASCOT.ok}<span>Cesarino</span></div><div class="balloon">${s.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
@@ -424,6 +449,7 @@ function renderStop(){
       <label class="filebtn"><input type="file" accept="image/*" id="fotoIn" hidden>Aggiungi una foto</label><p class="msg" id="fotoMsg"></p><div class="thumbs" id="fotoList"></div></div>
     <div class="row">${i>0?'<button id="prev">Indietro</button>':""}<button id="next" class="main">${i<7?"Prossima tappa":"Vai all'album"}</button></div>
   </div>`;
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.j));{const c=$("chips"),o=c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2}$("miniBox").ontoggle=()=>{st.mini=$("miniBox").open;save()};drawMap();
   $("say").onclick=e=>speak(i,e.currentTarget);
   $("snd").onclick=()=>{sound(s.snd);burst(ONO[s.snd]||"BOOM!",$("vGiro").querySelector(".scene"))};
   vz.forEach((v,j)=>renderViz(v,$("viz"+j)));
@@ -551,15 +577,16 @@ function drawMap(){
     <rect x="52" y="95" width="46" height="50"/><rect x="202" y="95" width="46" height="50"/></g>
    <g transform="translate(275 28) rotate(-42)"><path d="M0-16L6 6 0 2-6 6z" fill="var(--ink)"/><text y="-19" text-anchor="middle">N</text></g>
    <text x="8" y="14">Giardini e ingresso</text>
-   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${s.x}" cy="${s.y}" r="10"/><text x="${s.x}" y="${s.y+3}">${R[i]}</text></g>`).join("")}
+   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""} ${i===st.cur?"cur":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${s.x}" cy="${s.y}" r="10"/><text x="${s.x}" y="${s.y+3}">${R[i]}</text></g>`).join("")}
    ${me?`<circle id="meHalo" cx="${me.x}" cy="${me.y}" r="9"/><circle id="me" cx="${me.x}" cy="${me.y}" r="5.5"/>`:""}`;
   $("map").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}});
+  if($("miniMap")){$("miniMap").innerHTML=$("map").innerHTML;$("miniMap").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}})}
 }
 function onPos(p){
   const n=(p.coords.latitude-LAT0)*111320,e=(p.coords.longitude-LON0)*111320*Math.cos(LAT0*Math.PI/180);
   const up=e*Math.sin(ROT)+n*Math.cos(ROT),right=e*Math.cos(ROT)-n*Math.sin(ROT);
   const far=Math.hypot(up,right);
-  if(far>350){me=null;$("gpsMsg").textContent="Sei a circa "+(far>1000?(far/1000).toFixed(1)+" km":Math.round(far/10)*10+" metri")+" dalle Terme. Il pallino comparirà quando arrivi.";drawMap();return}
+  if(far>350){me=null;$("gpsMsg").textContent="Sei a circa "+(far>1000?(far/1000).toFixed(1).replace(".",",")+" km":Math.round(far/10)*10+" metri")+" dalle Terme. Il pallino comparirà quando arrivi.";drawMap();return}
   me={x:Math.min(295,Math.max(5,150+right)),y:Math.min(210,Math.max(5,120-up))};
   let ni=STOPS.findIndex((_,i)=>!st.done.includes(i));if(ni<0)ni=7;
   const d=Math.hypot(STOPS[ni].x-me.x,STOPS[ni].y-me.y);
@@ -567,7 +594,7 @@ function onPos(p){
   drawMap();
 }
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -575,6 +602,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){

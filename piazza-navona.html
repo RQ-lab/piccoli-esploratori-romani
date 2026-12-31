@@ -1,4 +1,27 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Avventura a Piazza Navona</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}#miniMap,#area{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+#miniMap text,#area text{font-family:var(--display);font-size:9px;fill:var(--ink)}
+#miniMap .stop text{text-anchor:middle;font-size:8px}
+#miniMap .stop.done text{fill:var(--on-sun)}
+#miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
+.sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
+</style></head><body><title>Avventura a Piazza Navona</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -132,6 +155,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><a href="./roma.html">Roma</a> <span aria-hidden="true">›</span> <b aria-current="page">Piazza Navona</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden><div class="wrap"><h1>La mappa del tour</h1><p id="gpsMsg" class="msg">Tocca una tappa per aprirla, oppure accendi il GPS.</p><svg id="map" viewBox="0 0 300 250" role="img" aria-label="Mappa delle otto tappe"></svg><div class="row"><button id="gpsBtn" class="main">Accendi il GPS</button></div><p class="small">Il pallino azzurro sei tu. Le tappe sono collocate con coordinate approssimative: possono essere spostate di qualche decina di metri. Al chiuso il GPS non è affidabile.</p></div></section>
@@ -327,10 +351,11 @@ function drawMap(){
   $("map").innerHTML=`<path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 5"/>
    <g transform="translate(280 26)"><path d="M0-14L5 5 0 2-5 5z" fill="var(--ink)"/><text y="-17" text-anchor="middle">N</text></g>
    <path d="M12 240h${(m*k).toFixed(1)}" stroke="var(--ink)" stroke-width="2"/><text x="12" y="235">${m} metri</text>
-   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.short)}</text>`).join("")}
-   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
+   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.ml||s.short)}</text>`).join("")}
+   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""} ${i===st.cur?"cur":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
    ${me?`<circle id="meHalo" cx="${me.x}" cy="${me.y}" r="9"/><circle id="me" cx="${me.x}" cy="${me.y}" r="5.5"/>`:""}`;
   $("map").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}});
+  if($("miniMap")){$("miniMap").innerHTML=$("map").innerHTML;$("miniMap").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}})}
 }
 function onPos(p){
   const la=p.coords.latitude,lo=p.coords.longitude,c=Math.cos(la*Math.PI/180),{xy}=mapProj(),[x,y]=xy(la,lo);
@@ -394,17 +419,17 @@ const STOPS=[
  {n:"La Fontana del Moro",short:"Il Moro",lat:41.8983,lon:12.4732,scene:"sky palazzo ground fountain",snd:"splash",
   t:"Le fontane della piazza sono tre. Questa, a sud, fu disegnata da Giacomo della Porta nel Cinquecento. Un secolo dopo Bernini aggiunse al centro la figura muscolosa che lotta con un delfino.\nLe statue che vedi, però, sono copie dell'Ottocento: gli originali furono spostati per proteggerli. L'acqua è la stessa della Fontana di Trevi: l'Acqua Vergine, che dopo duemila anni continua ad arrivare.",
   f:"Guarda le maschere che soffiano acqua: hanno tutte la stessa espressione?",
-  q:"Da quale acquedotto arriva l'acqua delle fontane di Piazza Navona?",o:["Dall'Acqua Vergine","Dall'Aqua Marcia","Dal Tevere, con le pompe","Dall'Aqua Claudia"],a:0,
+  q:"Da quale acquedotto arriva l'acqua delle fontane di Piazza Navona?",o:["Dall'Acqua Vergine","Dall'Acqua Marcia","Dal Tevere, con le pompe","Dall'Acqua Claudia"],a:0,
   dq:"Perché nelle piazze antiche c'erano sempre le fontane?",
   da:"Perché nelle case non c'era l'acqua corrente: la gente andava a prenderla alla fontana, con i secchi. Le fontane erano utili prima ancora che belle."},
  {n:"La Fontana dei Quattro Fiumi",short:"I fiumi",lat:41.8990,lon:12.4731,scene:"sky palazzo ground rivers",snd:"falls",
-  t:"Al centro c'è il capolavoro di Bernini, finito nel 1651 per papa Innocenzo decimo. Quattro giganti di marmo rappresentano i grandi fiumi dei quattro continenti allora conosciuti: il Danubio per l'Europa, il Gange per l'Asia, il Nilo per l'Africa e il Rio della Plata per l'America.\nIl Nilo ha la testa coperta da un velo, perché a quel tempo nessuno sapeva dove fossero le sue sorgenti. Il Rio della Plata siede accanto a un mucchio di monete: l'argento delle Americhe.",
+  t:"Al centro c'è il capolavoro di Bernini, finito nel 1651 per papa Innocenzo X. Quattro giganti di marmo rappresentano i grandi fiumi dei quattro continenti allora conosciuti: il Danubio per l'Europa, il Gange per l'Asia, il Nilo per l'Africa e il Rio della Plata per l'America.\nIl Nilo ha la testa coperta da un velo, perché a quel tempo nessuno sapeva dove fossero le sue sorgenti. Il Rio della Plata siede accanto a un mucchio di monete: l'argento delle Americhe.",
   f:"Intorno ai fiumi ci sono animali e piante: un cavallo, un leone, una palma, un serpente. Quanti ne trovi?",
   q:"Perché il Nilo ha la testa coperta?",o:["Perché le sue sorgenti erano ancora sconosciute","Perché ha paura della chiesa di fronte","Per ripararsi dal sole","Perché rappresenta la notte"],a:0,
   dq:"Mancano due continenti, tra quelli che conosciamo oggi. Quali, e perché?",
   da:"L'Oceania e l'Antartide. Nel 1651 gli europei non avevano ancora esplorato l'Australia, e l'Antartide fu avvistata solo nell'Ottocento."},
  {n:"L'obelisco sulla roccia vuota",short:"Obelisco",lat:41.89895,lon:12.47325,scene:"dusk ground rivers",snd:"gong",
-  t:"Bernini fece una cosa che sembrava impossibile: appoggiò un obelisco di granito, alto più di 16 metri, sopra una roccia forata. Sotto l'obelisco c'è il vuoto: ci passano l'aria e lo sguardo. Molti erano sicuri che sarebbe crollato.\nL'obelisco non viene dall'Egitto: è un'imitazione romana, fatta scolpire dall'imperatore Domiziano. Giaceva a pezzi lungo la via Appia. In cima c'è una colomba con un ramo d'ulivo: lo stemma dei Pamphili, la famiglia del papa.",
+  t:"Bernini fece una cosa che sembrava impossibile: appoggiò un obelisco di granito, alto più di 16 metri, sopra una roccia forata. Sotto l'obelisco c'è il vuoto: ci passano l'aria e lo sguardo. Molti erano sicuri che sarebbe crollato.\nL'obelisco non viene dall'Egitto: è un'imitazione romana, fatta scolpire dall'imperatore Domiziano. Giaceva a pezzi lungo la via Appia. In cima c'è una colomba con un ramo d'ulivo: lo stemma dei Pamphilj, la famiglia del papa.",
   f:"Gira intorno alla fontana, e cerca il punto da cui si vede il cielo attraverso la roccia.",
   q:"Che cosa c'è di sorprendente nel modo in cui è appoggiato l'obelisco?",o:["Sta sopra una roccia vuota al centro","È capovolto","È di legno dipinto","Galleggia sull'acqua"],a:0,
   dq:"Come fa un peso così grande a stare su una roccia vuota, senza crollare?",
@@ -422,8 +447,8 @@ const STOPS=[
   dq:"Che differenza c'è tra Nettuno e Oceano, quello della Fontana di Trevi?",
   da:"Nettuno è il dio del mare, e si riconosce dal tridente. Oceano è un titano più antico: per i Greci era il grande fiume che circondava tutta la Terra, e non ha il tridente."},
  {n:"Il lago di Piazza Navona",short:"Il lago",lat:41.8987,lon:12.4728,scene:"sky palazzo:#E9C9A0:0:320 lake",snd:"splash",
-  t:"Il grande palazzo accanto alla chiesa era la casa dei Pamphili, la famiglia di papa Innocenzo decimo. Fu lui a trasformare la piazza nel salotto di famiglia: palazzo, chiesa e fontana. Oggi il palazzo è l'ambasciata del Brasile.\nPer più di due secoli, nei fine settimana d'agosto, si chiudevano gli scarichi delle fontane, e la piazza, che allora era concava, si allagava. I nobili la attraversavano in carrozza, i ragazzi ci sguazzavano. Lo chiamavano il lago di Piazza Navona.",
-  f:"Cerca lo stemma dei Pamphili sul palazzo e sulla fontana: una colomba con un rametto nel becco.",
+  t:"Il grande palazzo accanto alla chiesa era la casa dei Pamphilj, la famiglia di papa Innocenzo X. Fu lui a trasformare la piazza nel salotto di famiglia: palazzo, chiesa e fontana. Oggi il palazzo è l'ambasciata del Brasile.\nPer più di due secoli, nei fine settimana d'agosto, si chiudevano gli scarichi delle fontane, e la piazza, che allora era concava, si allagava. I nobili la attraversavano in carrozza, i ragazzi ci sguazzavano. Lo chiamavano il lago di Piazza Navona.",
+  f:"Cerca lo stemma dei Pamphilj sul palazzo e sulla fontana: una colomba con un rametto nel becco.",
   q:"Come facevano ad allagare la piazza?",o:["Chiudendo gli scarichi delle fontane","Deviando il Tevere","Aspettando un temporale","Portando l'acqua con i carri"],a:0,
   dq:"Perché oggi la piazza non si potrebbe più allagare?",
   da:"Perché nell'Ottocento il pavimento fu rifatto. Prima era concavo, come una scodella; oggi è leggermente bombato, così l'acqua piovana scorre via verso i lati."},
@@ -434,23 +459,23 @@ const STOPS=[
   dq:"Chi è la Befana, e da dove viene il suo nome?",
   da:"È la vecchina che porta dolci o carbone nella notte tra il 5 e il 6 gennaio. Il nome viene da Epifania, la festa che ricorda l'arrivo dei Re Magi."}
 ];
-const ROM=[[86,"LXXXVI","l'anno, più o meno, dello stadio"],[1651,"MDCLI","l'anno della Fontana dei Quattro Fiumi"],[1878,"MDCCCLXXVIII","l'anno delle statue del Nettuno"],[1477,"MCDLXXVII","l'anno in cui arrivò il mercato"],[1869,"MDCCCLXIX","l'anno in cui il mercato fu spostato"],[4,"IV","i fiumi della fontana"],[16,"XVI","i metri dell'obelisco"],[1574,"MDLXXIV","l'anno della vasca del Nettuno"]];
-const TIMELINE=[["Domiziano costruisce lo stadio","verso l'86"],["Arriva in piazza il mercato di Roma","1477"],["Giacomo della Porta disegna le due fontane laterali","1574"],["Viene eletto papa Innocenzo X Pamphili","1644"],["Bernini finisce la Fontana dei Quattro Fiumi","1651"],["Borromini comincia la facciata di Sant'Agnese","1653"],["Il mercato si sposta a Campo de' Fiori","1869"],["La Fontana del Nettuno riceve le sue statue","1878"]];
+const ROM=[[86,"LXXXVI","l'anno, più o meno, dello Stadio di Domiziano"],[1651,"MDCLI","l'anno della Fontana dei Quattro Fiumi"],[1878,"MDCCCLXXVIII","l'anno delle statue del Nettuno"],[1477,"MCDLXXVII","l'anno in cui arrivò il mercato"],[1869,"MDCCCLXIX","l'anno in cui il mercato fu spostato"],[4,"IV","i fiumi della fontana"],[16,"XVI","i metri dell'obelisco"],[1574,"MDLXXIV","l'anno della vasca del Nettuno"]];
+const TIMELINE=[["Domiziano costruisce lo stadio","verso l'86"],["Arriva in piazza il mercato di Roma","1477"],["Giacomo della Porta disegna le due fontane laterali","1574"],["Viene eletto papa Innocenzo X Pamphilj","1644"],["Bernini finisce la Fontana dei Quattro Fiumi","1651"],["Borromini comincia la facciata di Sant'Agnese","1653"],["Il mercato si sposta a Campo de' Fiori","1869"],["La Fontana del Nettuno riceve le sue statue","1878"]];
 const MEM=[["Agon","Gara"],["Flumen","Fiume"],["Fons","Fontana"],["Columba","Colomba"],["Leo","Leone"],["Equus","Cavallo"],["Aqua","Acqua"],["Piscis","Pesce"]];
 const MATH=[
- ["Lo stadio era lungo circa 275 metri e largo 106. Qual è la differenza?",["69 metri","169 metri","269 metri","381 metri"],1,"275 meno 106 fa 169 metri."],
- ["Lo stadio ospitava 30 000 spettatori. Quanti sono un decimo?",["300","3000","10 000","27 000"],1,"30 000 diviso 10 fa 3000."],
- ["Immagina che ogni statua dei fiumi sia alta 5 metri. Messe una sull'altra, le quattro statue supererebbero l'obelisco di 16 metri?",["Sì, di 4 metri","No, mancherebbero 4 metri","Sì, di 9 metri","Sarebbero alte uguali"],0,"4 per 5 fa 20 metri: 4 più dell'obelisco."],
- ["Il lago si faceva nei sabati e nelle domeniche d'agosto. Se in un agosto ci sono 4 sabati e 5 domeniche, quanti giorni di lago?",["8","9","20","31"],1,"4 più 5 fa 9 giorni."],
+ ["Piazza Navona ricalca lo Stadio di Domiziano, lungo circa 275 metri e largo 106. Qual è la differenza tra lunghezza e larghezza?",["69 metri","169 metri","269 metri","381 metri"],1,"275 meno 106 fa 169 metri."],
+ ["Lo Stadio di Domiziano ospitava circa 30 000 spettatori. Quanti sono un decimo?",["300","3000","10 000","27 000"],1,"30 000 diviso 10 fa 3000."],
+ ["L'obelisco della Fontana dei Quattro Fiumi è alto circa 16 metri. Immagina che ogni statua dei fiumi sia alta 5 metri: messe una sull'altra, le quattro statue supererebbero l'obelisco?",["Sì, di 4 metri","No, mancherebbero 4 metri","Sì, di 9 metri","Sarebbero alte uguali"],0,"4 per 5 fa 20 metri: 4 più dell'obelisco."],
+ ["Un tempo la piazza veniva allagata per fare il «lago di Piazza Navona», nei sabati e nelle domeniche d'agosto. Se in un agosto ci sono 4 sabati e 5 domeniche, quanti giorni di lago?",["8","9","20","31"],1,"4 più 5 fa 9 giorni."],
  ["La Fontana dei Quattro Fiumi è del 1651. Quanti anni ha nel 2026?",["275","325","375","475"],2,"2026 meno 1651 fa 375 anni."]];
 const QUIZ=[
  ["Che cosa c'è sotto la piazza?",["Lo Stadio di Domiziano","Il Circo Massimo","Un tempio di Giove","Le Terme di Nerone"],0,"Ne restano gli archi sul lato nord."],
  ["Chi scolpì la Fontana dei Quattro Fiumi?",["Gian Lorenzo Bernini","Francesco Borromini","Michelangelo","Antonio Canova"],0,"La finì nel 1651."],
  ["Quale fiume rappresenta l'America?",["Il Rio della Plata","Il Mississippi","Il Rio delle Amazzoni","Il Colorado"],0,"Scorre tra Argentina e Uruguay."],
  ["Quale fiume rappresenta l'Asia?",["Il Gange","Il Nilo","L'Eufrate","Il Fiume Giallo"],0,"Tiene in mano un remo: è un fiume navigabile."],
- ["Chi lavorò alla facciata di Sant'Agnese?",["Francesco Borromini","Bernini","Carlo Maderno","Bramante"],0,"Era il grande rivale di Bernini."],
- ["Di quale famiglia era papa Innocenzo X?",["I Pamphili","I Barberini","I Borghese","I Medici"],0,"Il loro palazzo è accanto alla chiesa."],
- ["Quale animale c'è nello stemma dei Pamphili?",["Una colomba","Un'ape","Un'aquila","Un drago"],0,"Con un ramo d'ulivo nel becco."],
+ ["Chi lavorò alla facciata di Sant'Agnese?",["Francesco Borromini","Gian Lorenzo Bernini","Carlo Maderno","Donato Bramante"],0,"Era il grande rivale di Bernini."],
+ ["Di quale famiglia era papa Innocenzo X?",["I Pamphilj","I Barberini","I Borghese","I Medici"],0,"Il loro palazzo è accanto alla chiesa."],
+ ["Quale animale c'è nello stemma dei Pamphilj?",["Una colomba","Un'ape","Un'aquila","Un drago"],0,"Con un ramo d'ulivo nel becco."],
  ["Da quale parola deriva il nome Navona?",["Da agone, cioè gara","Da nave","Da nuova","Da Nerva"],0,"Per le gare che si tenevano nello stadio."],
  ["Che cosa c'è oggi a Palazzo Pamphilj?",["L'ambasciata del Brasile","Un museo","Il municipio","Un albergo"],0,"Dal 1920."],
  ["Quale festa riempie la piazza di bancarelle a gennaio?",["La Befana","Il Carnevale","Il Natale di Roma","La festa di San Pietro"],0,"Il 6 gennaio, giorno dell'Epifania."]];
@@ -539,8 +564,9 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details></div>
     <p class="eyebrow">Tappa ${R[i]} di VIII</p>
-    <h1>${esc(s.n)}</h1>
+    <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     <div class="scene">${scene(s.scene)}</div>
     <div class="row"><button class="main" id="say">Ascolta il racconto</button><button id="snd">Fai il suono</button></div>
     <div class="talk"><div class="mascot">${MASCOT.ok}<span>Cesarino</span></div><div class="balloon">${s.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
@@ -557,6 +583,7 @@ function renderStop(){
       <label class="filebtn"><input type="file" accept="image/*" id="fotoIn" hidden>Aggiungi una foto</label><p class="msg" id="fotoMsg"></p><div class="thumbs" id="fotoList"></div></div>
     <div class="row">${i>0?'<button id="prev">Indietro</button>':""}<button id="next" class="main">${i<7?"Prossima tappa":"Vai all'album"}</button></div>
   </div>`;
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.j));{const c=$("chips"),o=c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2}$("miniBox").ontoggle=()=>{st.mini=$("miniBox").open;save()};drawMap();
   $("say").onclick=e=>speak(i,e.currentTarget);
   $("snd").onclick=()=>{sound(s.snd);burst(ONO[s.snd]||"BOOM!",$("vGiro").querySelector(".scene"))};
   vz.forEach((v,j)=>renderViz(v,$("viz"+j)));
@@ -672,7 +699,7 @@ function renderAlbum(){
 }
 
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -680,6 +707,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){

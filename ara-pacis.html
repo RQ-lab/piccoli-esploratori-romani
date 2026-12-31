@@ -1,4 +1,27 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Avventura all'Ara Pacis</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}#miniMap,#area{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+#miniMap text,#area text{font-family:var(--display);font-size:9px;fill:var(--ink)}
+#miniMap .stop text{text-anchor:middle;font-size:8px}
+#miniMap .stop.done text{fill:var(--on-sun)}
+#miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
+.sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
+</style></head><body><title>Avventura all'Ara Pacis</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -132,6 +155,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><a href="./roma.html">Roma</a> <span aria-hidden="true">›</span> <b aria-current="page">Ara Pacis</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden>
@@ -377,7 +401,7 @@ const MATH=[
  ["Augusto governò dal 27 avanti Cristo al 14 dopo Cristo. Per quanti anni? Ricorda: niente anno zero.",["13","27","40","41"],2,"27 più 14 fa 41, meno 1 per l'anno zero che non esiste: 40 anni."],
  ["Un lato lungo del recinto misura circa 11 metri. Se ogni figura della processione occupa mezzo metro, quante figure stanno in una fila?",["5","11","22","55"],2,"11 diviso 0,5 fa 22 figure."]];
 const QUIZ=[
- ["Come si chiamava Augusto prima di ricevere quel titolo?",["Ottaviano","Tiberio","Agrippa","Marco Antonio"],0,"Era il figlio adottivo di Giulio Cesare."],
+ ["Prima di ricevere il titolo di Augusto, nel 27 avanti Cristo, come si chiamava il primo imperatore?",["Ottaviano","Tiberio","Agrippa","Marco Antonio"],0,"Era il figlio adottivo di Giulio Cesare."],
  ["Che cosa sono i bucrani?",["Teschi di bue scolpiti","Corone d'alloro","Scudi rotondi","Vasi per il vino"],0,"Ricordano gli animali offerti nei sacrifici."],
  ["Dove sorgeva in origine l'altare?",["Nel Campo Marzio, lungo la via Flaminia","Sul colle Palatino","Nel Foro Romano","Sull'isola Tiberina"],0,"Poco lontano da qui, dove oggi passa via del Corso."],
  ["Chi è l'architetto del museo attuale?",["Richard Meier","Renzo Piano","Zaha Hadid","Norman Foster"],0,"Il museo è stato inaugurato nel 2006."],
@@ -484,8 +508,9 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details></div>
     <p class="eyebrow">Tappa ${R[i]} di VIII</p>
-    <h1>${esc(s.n)}</h1>
+    <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     <div class="scene">${scene(s.scene)}</div>
     <div class="row"><button class="main" id="say">Ascolta il racconto</button><button id="snd">Fai il suono</button></div>
     <div class="talk"><div class="mascot">${MASCOT.ok}<span>Cesarino</span></div><div class="balloon">${s.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
@@ -502,6 +527,7 @@ function renderStop(){
       <label class="filebtn"><input type="file" accept="image/*" id="fotoIn" hidden>Aggiungi una foto</label><p class="msg" id="fotoMsg"></p><div class="thumbs" id="fotoList"></div></div>
     <div class="row">${i>0?'<button id="prev">Indietro</button>':""}<button id="next" class="main">${i<7?"Prossima tappa":"Vai all'album"}</button></div>
   </div>`;
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.j));{const c=$("chips"),o=c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2}$("miniBox").ontoggle=()=>{st.mini=$("miniBox").open;save()};drawMap();
   $("say").onclick=e=>speak(i,e.currentTarget);
   $("snd").onclick=()=>{sound(s.snd);burst(ONO[s.snd]||"BOOM!",$("vGiro").querySelector(".scene"))};
   vz.forEach((v,j)=>renderViz(v,$("viz"+j)));
@@ -628,8 +654,9 @@ function drawMap(){
    <rect x="128" y="80" width="44" height="30" fill="none" stroke="var(--brick)" stroke-width="2"/>
    <g fill="none" stroke="var(--soft)" stroke-width="1.5"><path d="M130 151h40M126 157h48M122 163h56"/></g>
    <text x="150" y="14" text-anchor="middle">Dietro</text><text x="20" y="60">Fianco</text><text x="255" y="140">Fianco</text><text x="208" y="182">Davanti (scalinata)</text>
-   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${s.x}" cy="${s.y}" r="10"/><text x="${s.x}" y="${s.y+3}">${R[i]}</text></g>`).join("")}`;
+   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""} ${i===st.cur?"cur":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${s.x}" cy="${s.y}" r="10"/><text x="${s.x}" y="${s.y+3}">${R[i]}</text></g>`).join("")}`;
   $("map").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}});
+  if($("miniMap")){$("miniMap").innerHTML=$("map").innerHTML;$("miniMap").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}})}
   $("area").innerHTML=`
    <rect x="0" y="0" width="52" height="200" fill="var(--water)" opacity=".35"/><text x="26" y="104" text-anchor="middle" transform="rotate(-90 26 104)">Fiume Tevere</text>
    <rect x="107" y="45" width="28" height="110" fill="none" stroke="var(--brick)" stroke-width="2.5"/><rect x="114" y="92" width="14" height="16" fill="var(--brick)"/>
@@ -643,11 +670,11 @@ function onPos(p){
   const n=(p.coords.latitude-LAT0)*111320,e=(p.coords.longitude-LON0)*111320*Math.cos(LAT0*Math.PI/180),d=Math.hypot(e,n);
   me=(Math.abs(e)<150&&Math.abs(n)<100)?{x:Math.min(295,Math.max(5,121+e)),y:Math.min(195,Math.max(5,100-n))}:null;
   const dir=["nord","nord-est","est","sud-est","sud","sud-ovest","ovest","nord-ovest"][Math.round(((Math.atan2(-e,-n)*180/Math.PI)+360)%360/45)%8];
-  $("gpsMsg").textContent=d<40?"Sei arrivato al museo! Dentro la sala il GPS non è preciso: usa la pianta dell'altare e tocca le tappe.":"Il museo è a circa "+(d>1000?(d/1000).toFixed(1)+" km":Math.round(d/10)*10+" metri")+", verso "+dir+".";
+  $("gpsMsg").textContent=d<40?"Sei arrivato al museo! Dentro la sala il GPS non è preciso: usa la pianta dell'altare e tocca le tappe.":"Il museo è a circa "+(d>1000?(d/1000).toFixed(1).replace(".",",")+" km":Math.round(d/10)*10+" metri")+", verso "+dir+".";
   drawMap();
 }
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -655,6 +682,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){

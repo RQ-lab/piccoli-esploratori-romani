@@ -5,6 +5,22 @@
 #miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
 .navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
 .sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
 .gerb{margin:-6px 0 10px;display:inline-block;font-weight:800;font-size:.9rem;padding:3px 10px;border:2.5px solid var(--ink);border-radius:999px;background:#FFE9A8;color:#2A2320}
 .gerbox{border-color:#E8B21E}
 .gol{display:block;text-align:center;text-decoration:none;font-family:var(--display);font-size:1.3rem;letter-spacing:.05em;background:var(--sun);color:var(--on-sun);border:3px solid var(--ink);border-radius:10px;padding:8px;box-shadow:3px 3px 0 var(--ink);margin-top:8px}
@@ -159,6 +175,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><b aria-current="page">Ercolano</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden><div class="wrap"><h1>La mappa del tour</h1><p id="gpsMsg" class="msg">Tocca una tappa per aprirla, oppure accendi il GPS.</p><svg id="map" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe"></svg><div class="row"><button id="gpsBtn" class="main">Accendi il GPS</button></div><p class="small">Il pallino azzurro sei tu. Le tappe sono collocate con coordinate approssimative: possono essere spostate di qualche decina di metri. Al chiuso il GPS non è affidabile.</p><div class="box gerbox"><h2>La mappa di Geronimo Stilton</h2><p>Le tappe con la stellina ★ sono quelle del percorso di Geronimo. La sua mappa, preparata dal Parco, ha anche le regole per i piccoli visitatori e una caccia al mosaico.</p><a class="gol" id="gerLink" target="_blank" rel="noopener">Apri la mappa del Parco</a></div><div class="box"><h2>Il bingo dell'esploratore</h2><p class="small">Tocca una casella quando la trovi durante la visita. Una fila completa fa bingo!</p><div class="bingo" id="bingo"></div><p class="msg" id="bingoMsg"></p></div></div></section>
@@ -697,7 +714,7 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
-    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""} ${s.ger?"ger":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg></details><button class="scanbtn" id="scanB">Inquadra un cartello</button></div>
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""} ${s.ger?"ger":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details><button class="scanbtn" id="scanB">Inquadra un cartello</button></div>
     <p class="eyebrow">Tappa ${R[i]} di ${R[STOPS.length-1]}</p>
     <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     ${s.ger?`<p class="gerb">★ Tappa del percorso di Geronimo Stilton</p>`:""}<div class="scene">${scene(s.scene)}</div>${s.where?`<div class="where"><b>Dove trovarlo</b> ${esc(s.where)}</div>`:""}${s.extra||""}
@@ -819,7 +836,7 @@ function renderAlbum(){
       <label class="small" for="ghTok">Chiave di caricamento (la crei tu su GitHub, e resta solo su questo telefono)</label><input class="field" type="password" id="ghTok" autocomplete="off" placeholder="Incolla qui la chiave">
       <div class="row"><button id="fotoUp">Carica le foto sul sito</button></div><p class="msg" id="fotoUpMsg"></p>`:""}</div>
     ${all?`<div class="box diploma"><p class="eyebrow">${gold?"Diploma d'oro":"Diploma"}</p><h2>${esc(SITE.diploma)}</h2><p>${esc(SITE.diplomaText)}${gold?" E hai vinto tutte le sfide!":""}</p></div>`:""}
-    ${HOME?'<p><a href="./roma.html" style="color:inherit;font-weight:700">Tutte le città</a></p>':""}
+    ${HOME?'<p><a href="./" style="color:inherit;font-weight:700">Tutte le città</a></p>':""}
     <div class="row"><button id="reset">Ricomincia da capo</button></div></div>`;
   fotoList($("fotoAlbum"),null);
   dbReady.then(fotoAll).then(a=>{if($("fotoCount"))$("fotoCount").textContent=a.length?"Su questo telefono ci sono "+a.length+" foto in tutto, "+a.filter(f=>f.site===SLUG).length+" di questo tour. Da caricare: "+a.filter(f=>!f.up).length+".":"Non hai ancora foto: aggiungile in fondo a ogni tappa."});
@@ -832,7 +849,7 @@ function renderAlbum(){
 }
 
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -840,6 +857,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){

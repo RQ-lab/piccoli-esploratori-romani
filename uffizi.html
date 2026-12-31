@@ -5,6 +5,22 @@
 #miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
 .navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
 .sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
 </style></head><body><title>Avventura agli Uffizi</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
@@ -139,6 +155,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><a href="./firenze.html">Firenze</a> <span aria-hidden="true">›</span> <b aria-current="page">Uffizi</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden><div class="wrap"><h1>La mappa del tour</h1><p id="gpsMsg" class="msg">Tocca una tappa per aprirla, oppure accendi il GPS.</p><svg id="map" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe"></svg><div class="row"><button id="gpsBtn" class="main">Accendi il GPS</button></div><p class="small">Il pallino azzurro sei tu. Le tappe sono collocate con coordinate approssimative: possono essere spostate di qualche decina di metri. Al chiuso il GPS non è affidabile.</p></div></section>
@@ -311,6 +328,10 @@ const K=(()=>{
     bacchino:()=>r(0,0,320,180,SK)+r(0,130,320,50,GR)+el(160,142,52,22,"#6B8F4A",st)+rep(4,i=>el(132+i*19,136,7,5,"#4F6A3A"))+c(216,144,9,"#7FA05A")+r(118,150,10,14,"#7FA05A")+r(192,150,10,14,"#7FA05A")+el(160,108,22,24,"#F2E6D8")+c(160,76,13,"#F2E6D8")+p("M140 100q-14 10-8 22M180 100q14 10 8 22","none",`stroke="#F2E6D8" stroke-width="7" stroke-linecap="round"`)+el(40,120,30,22,"#3E7A3A")+el(286,118,30,24,"#3E7A3A"),
     amphitheater:()=>r(0,0,320,180,SK)+r(0,110,320,70,GR)+rep(3,i=>p(`M${18+i*18} 156V${104+i*8}a${142-i*18} ${54-i*6} 0 0 1 ${284-i*36} 0V156`,"none",`stroke="#5E8F4A" stroke-width="11"`))+r(0,156,320,24,"#D9C9A8")+p("M153 150L156 62l4-9 4 9 3 88z","#C98F7A")+el(160,156,34,8,"#9A9A9A")+rep(6,i=>man(44+i*46+(i>2?44:0),106+Math.abs(i-2.5)*2,14,M)),
     david:()=>r(0,0,320,180,"#E3DDD0")+arch(104,6,112,174,"#CFC8B8")+r(126,142,68,38,M,st)+r(146,40,28,102,"#F7F4EC",`rx="10"`)+c(160,30,14,"#F7F4EC")+p("M152 22q8-10 18 0","none",`stroke="#D9D2C0" stroke-width="5"`)+p("M150 50q-8 30 4 58M170 48q10 12 4 26","none",`stroke="#F7F4EC" stroke-width="9" stroke-linecap="round"`)+p("M150 46l24 40","none",`stroke="#8A6A48" stroke-width="2"`)+c(176,74,6,"#F7F4EC")+man(56,176,34,"#2F6FB0")+man(266,176,30,"#B3261E"),
+    signoria:()=>r(0,0,320,180,SK)+r(0,132,320,48,"#C9B48A")+r(18,62,120,74,"#C9A06A",st)+merl(18,54,120,"#C9A06A")+r(68,16,26,40,"#C9A06A",st)+merl(64,8,34,"#C9A06A")+r(72,0,18,10,"#C9A06A",st)+c(81,34,5,"#FFFFFF",st)+rep(4,i=>arch(28+i*28,78,14,20,DK))+r(70,112,22,24,DK)+r(46,132,16,6,"#E3D8BF",st)+man(54,132,30,"#F4F1EA")+r(96,128,16,8,"#E3D8BF",st)+el(103,122,8,6,"#C9A06A",st)+c(109,114,5,"#D9822B",st)+r(98,114,6,8,"#C0392B")+el(172,152,32,8,"#8CC6DE",st)+r(164,128,16,20,"#F4F1EA",st)+man(172,130,40,"#F4F1EA")+el(152,146,6,4,"#7FA05A")+el(192,146,6,4,"#7FA05A")+r(212,68,108,68,"#B9AD93",st)+r(212,60,108,10,"#A89C82",st)+rep(3,i=>arch(220+i*34,86,26,50,"#5A4A3A"))+r(240,122,22,14,"#8A7F6A",st)+man(251,122,30,"#4A3A2A")+p("M256 98l10-10","none",`stroke="#4A3A2A" stroke-width="3"`)+c(268,86,4,"#4A3A2A"),
+    duomo:(m="fuori")=>r(0,0,320,180,SK)+r(0,140,320,40,"#C9B48A")+p("M0 140V110l14-10h32l14 10v30z","#EFEBE1",st)+p("M10 100l20-14 20 14z","#C8553D",st)+r(60,92,176,48,"#EFEBE1",st)+rep(5,i=>r(60,98+i*8,176,2.5,"#3E7A5A"))+r(102,70,90,24,"#EFEBE1",st)+rep(4,i=>r(110+i*20,76,6,12,"#3E7A5A"))+(m==="sezione"
+      ?p("M106 72Q147 -12 188 72z","#F4E9D8")+p("M106 72Q147 -12 188 72","none",`stroke="#C8553D" stroke-width="8"`)+p("M118 72Q147 6 176 72","none",`stroke="#B9AD93" stroke-width="7"`)+p("M112 66l6-2 2-6 6-2 2-6 6-2 2-6 6-2 2-5","none",`stroke="#111" stroke-width="1.6"`)+man(124,54,12,"#2F6FB0")+man(156,38,12,"#C0392B")
+      :p("M106 72Q147 -12 188 72z","#C8553D",st)+p("M147 30V72M129 40l-9 32M165 40l9 32","none",`stroke="#FFFFFF" stroke-width="2.5"`))+r(142,14,10,16,"#F4F1EA",st)+c(147,11,3.5,GO,st)+r(254,28,28,112,"#EFEBE1",st)+rep(6,i=>r(254,40+i*16,28,3,"#3E7A5A"))+rep(3,i=>r(259,48+i*30,6,10,DK)+r(271,48+i*30,6,10,DK)),
     maesta:(m="giotto")=>r(0,0,320,180,"#5A3E2B")+p("M86 180V62L160 6L234 62V180z",GO,st)+(m==="giotto"
       ?rep(3,i=>c(108,74+i*26,12,"#F2D16B")+c(108,74+i*26,8,SKIN)+c(212,74+i*26,12,"#F2D16B")+c(212,74+i*26,8,SKIN))+p("M124 150V64L160 34L196 64V150z","#EFE6D2",st)+p("M124 64L110 78V164L124 150z","#CFC2A6",st)+p("M196 64L210 78V164L196 150z","#CFC2A6",st)+p("M110 132H210L198 120H122z","#B9AD93",st)+c(160,80,17,"#F2D16B")+p("M134 168Q128 122 148 98Q160 90 172 98Q192 122 186 168z","#1F3F8A",st)+el(149,138,14,10,"#2A4FA0")+el(171,138,14,10,"#2A4FA0")+c(160,82,11,SKIN)+c(160,108,8,"#F2D16B")+c(160,110,6,SKIN)+r(154,116,12,14,"#F4F1EA",`rx="4"`)+r(98,164,124,16,"#9C8A62",st)+el(104,160,9,12,"#C8553D")+c(104,146,6,SKIN)+el(216,160,9,12,"#2F6FB0")+c(216,146,6,SKIN)
       :r(122,66,76,100,"#C8553D",st)+rep(3,i=>c(106,72+i*30,12,"#F2D16B")+c(106,72+i*30,8,SKIN)+r(98,80+i*30,16,12,"#2F6FB0")+c(214,72+i*30,12,"#F2D16B")+c(214,72+i*30,8,SKIN)+r(206,80+i*30,16,12,"#C8553D"))+c(160,58,17,"#F2D16B")+p("M134 168L160 62L186 168z","#1F3F8A",st)+c(160,60,11,SKIN)+c(160,98,9,"#F2D16B")+c(160,98,6,SKIN)+r(154,104,12,16,"#E8B04A")),
@@ -494,7 +515,7 @@ const STOPS=[
   da:"Per mostrarsi potenti e devoti: i magi erano re sapienti che portavano doni. A Firenze c'era anche una confraternita dei Magi, legata ai Medici, che a ogni Epifania organizzava grandi cortei per la città."},
  {n:"La stanza delle meraviglie",pos:[206, 188],lab:[14, 3, "start"],sala:"Sala A16",piano:"2° piano · Tribuna",short:"Tribuna",lat:43.76832,lon:11.25556,scene:"tribuna",snd:"sparkle",
   where:"Sala A16, alla fine del corridoio di levante: una sala a otto lati con le pareti rosse. Di solito si guarda dalle porte, senza entrare.",
-  t:"Guarda dentro questa sala a otto lati: è la Tribuna, costruita nel 1584 dall'architetto Bernardo Buontalenti per il granduca Francesco primo de' Medici. Qui i Medici tenevano i loro tesori più preziosi, come in uno scrigno.\nAlza gli occhi: la cupola è ricoperta di migliaia di conchiglie di madreperla, che luccicano. E la sala racconta i quattro elementi: l'aria nella lanterna in cima, l'acqua nelle conchiglie, il fuoco nel rosso delle pareti, la terra nel pavimento di marmi colorati.\nIn mezzo c'è un tavolo a otto lati fatto di pietre dure, e intorno statue antiche, come la famosissima Venere de' Medici.",
+  t:"Guarda dentro questa sala a otto lati: è la Tribuna, costruita nel 1584 dall'architetto Bernardo Buontalenti per il granduca Francesco I de' Medici. Qui i Medici tenevano i loro tesori più preziosi, come in uno scrigno.\nAlza gli occhi: la cupola è ricoperta di migliaia di conchiglie di madreperla, che luccicano. E la sala racconta i quattro elementi: l'aria nella lanterna in cima, l'acqua nelle conchiglie, il fuoco nel rosso delle pareti, la terra nel pavimento di marmi colorati.\nIn mezzo c'è un tavolo a otto lati fatto di pietre dure, e intorno statue antiche, come la famosissima Venere de' Medici.",
   f:"Conta i lati della sala e poi quelli del tavolo al centro: sono uguali?",
   q:"Di che cosa è ricoperta la cupola della Tribuna?",o:["Di conchiglie di madreperla","Di foglie d'oro","Di specchi","Di piume di pavone"],a:0,
   dq:"Quali sono i quattro elementi, e dove si trovano in questa sala?",
@@ -538,7 +559,7 @@ const STOPS=[
   f:"Cerca l'orologio sulla torre di Palazzo Vecchio: segna l'ora giusta? E riesci a vedere il campanile di Giotto accanto alla cupola?",
   q:"Chi costruì la cupola del Duomo di Firenze?",o:["Filippo Brunelleschi","Giorgio Vasari","Michelangelo","Leonardo da Vinci"],a:0,
   dq:"Perché la loggia qui sotto si chiama Loggia dei Lanzi?",
-  da:"Perché nel Cinquecento ci stavano i lanzichenecchi, i soldati tedeschi che facevano da guardia al duca Cosimo primo de' Medici."},
+  da:"Perché nel Cinquecento ci stavano i lanzichenecchi, i soldati tedeschi che facevano da guardia al duca Cosimo I de' Medici."},
  {n:"La Madonna giraffa",pos:[24, 84],lab:[14, 3, "start"],sala:"Sale C",piano:"1° piano · Correggio e Parmigianino",short:"Collo lungo",lat:43.76885,lon:11.25525,scene:"parmigianino",snd:"gong",
   where:"Primo piano, nelle sale C dedicate a Correggio e Parmigianino: il numero preciso non è indicato sulla pianta.",
   t:"Al primo piano ti aspetta una Madonna davvero speciale: la Madonna dal collo lungo di Parmigianino, un pittore di Parma. Guarda bene: il collo è lunghissimo, le dita sono sottili e lunghe, e Gesù bambino, addormentato sulle sue gambe, è enorme!\nÈ un errore? No: è uno stile. Nel Cinquecento alcuni pittori, che oggi chiamiamo manieristi, allungavano i corpi per renderli più eleganti e sorprendenti.\nE il quadro non è finito. A destra doveva esserci una fila di colonne, ma ne è stata completata una sola. E ai suoi piedi c'è un omino minuscolo con un rotolo in mano: è un profeta, piccolissimo perché è lontano.",
@@ -548,11 +569,11 @@ const STOPS=[
   da:"Per eleganza e per stupire: i pittori manieristi allungavano colli, dita e corpi per renderli più raffinati. Non era un errore, era uno stile, e chi guardava sapeva di trovarsi davanti a un artista che giocava con le regole."},
  {n:"Lo scudo di Medusa",pos:[24, 108],lab:[14, 3, "start"],sala:"Sala E4",piano:"1° piano · Caravaggio e Artemisia",short:"Medusa",lat:43.76880,lon:11.25520,scene:"medusa",snd:"thunder",
   where:"Primo piano, sala E4: Caravaggio e Artemisia Gentileschi. La Medusa è dipinta su uno scudo rotondo.",
-  t:"Preparati: questa è la tappa più spaventosa! Qui al primo piano ti aspetta la Medusa di Caravaggio: una testa con i serpenti al posto dei capelli, la bocca spalancata in un urlo e gli occhi sbarrati.\nSecondo il mito, chi guardava Medusa negli occhi diventava di pietra. L'eroe Perseo la sconfisse con un trucco: invece di guardarla, guardò il suo riflesso nello scudo lucido. Per questo Caravaggio la dipinse proprio su uno scudo!\nGuarda bene: lo scudo è bombato, eppure la faccia sembra stare su una superficie piatta. Era uno scudo da parata, non per combattere: un cardinale, Francesco Maria Del Monte, lo regalò al granduca Ferdinando primo de' Medici.",
+  t:"Preparati: questa è la tappa più spaventosa! Qui al primo piano ti aspetta la Medusa di Caravaggio: una testa con i serpenti al posto dei capelli, la bocca spalancata in un urlo e gli occhi sbarrati.\nSecondo il mito, chi guardava Medusa negli occhi diventava di pietra. L'eroe Perseo la sconfisse con un trucco: invece di guardarla, guardò il suo riflesso nello scudo lucido. Per questo Caravaggio la dipinse proprio su uno scudo!\nGuarda bene: lo scudo è bombato, eppure la faccia sembra stare su una superficie piatta. Era uno scudo da parata, non per combattere: un cardinale, Francesco Maria Del Monte, lo regalò al granduca Ferdinando I de' Medici.",
   f:"Guarda il collo di Medusa: esce del sangue. Caravaggio ha dipinto l'istante esatto in cui Perseo l'ha colpita. Lei urla, ma sembra non aver ancora capito che cosa le è successo.",
   q:"Come fece Perseo a sconfiggere Medusa senza diventare di pietra?",o:["Guardò il suo riflesso nello scudo","Si bendò gli occhi","La colpì al buio","Le mandò contro un serpente"],a:0,
   dq:"Perché questo scudo non è mai andato in battaglia?",
-  da:"Perché è uno scudo da parata: un regalo di lusso, fatto per essere ammirato e non per combattere. Il cardinale Del Monte lo regalò al granduca Ferdinando primo de' Medici, che lo tenne nella sua armeria insieme alle armature più preziose."},
+  da:"Perché è uno scudo da parata: un regalo di lusso, fatto per essere ammirato e non per combattere. Il cardinale Del Monte lo regalò al granduca Ferdinando I de' Medici, che lo tenne nella sua armeria insieme alle armature più preziose."},
  {n:"I selfie dei pittori",pos:[24, 132],lab:[14, 3, "start"],sala:"Sala E7",piano:"1° piano · Rembrandt",short:"Autoritratti",lat:43.76890,lon:11.25515,scene:"autoritratti",snd:"coin",
   where:"Primo piano, sala E7: i due autoritratti di Rembrandt. La collezione degli autoritratti ha un percorso a parte: chiedete ai custodi se è aperta.",
   viz:{type:"compare",title:"Rembrandt da giovane e da vecchio",la:"Da giovane",lb:"Da vecchio",d:"Sposta il cursore: è un disegno semplificato a fumetto. Nella sala ci sono due autoritratti veri di Rembrandt, a molti anni di distanza: trova le differenze.",a:()=>K.draw("rembrandt:giovane"),b:()=>K.draw("rembrandt:vecchio")},
@@ -570,7 +591,7 @@ const MATH=[
  ["Simone Martini dipinse l'Annunciazione nel 1333. Quanti anni sono passati fino al 2026?",["593","693","703","793"],1,"2026 meno 1333 fa 693 anni."],
  ["La Madonna Rucellai è alta circa 4 metri e mezzo, tu circa 1 metro e 30. Quanti bambini come te, uno sopra l'altro, servono per arrivare in cima?",["Meno di 2","Più di 3, ma meno di 4","Esattamente 5","Più di 10"],1,"Tre bambini fanno 3,90 metri: non bastano. Ne serve un pezzo di quarto."],
  ["La Battaglia di San Romano è divisa in 3 pannelli, ognuno largo più o meno 3 metri. Messi in fila, quanto sarebbero larghi?",["3 metri","6 metri","9 metri","30 metri"],2,"3 per 3 fa 9 metri, quasi come un autobus."],
- ["Un foglio d'oro da doratore è così sottile che ne servono circa 10.000 uno sopra l'altro per fare un millimetro. Quanti per fare 2 millimetri?",["2.000","5.000","20.000","200.000"],2,"10.000 per 2 fa 20.000 fogli."]];
+ ["Un foglio d'oro da doratore è così sottile che ne servono circa 10 000 uno sopra l'altro per fare un millimetro. Quanti per fare 2 millimetri?",["2000","5000","20 000","200 000"],2,"10 000 per 2 fa 20 000 fogli."]];
 const QUIZ=[
  ["Chi dipinse la Maestà di Ognissanti?",["Giotto","Cimabue","Botticelli","Caravaggio"],0,"Verso il 1310."],
  ["Con che cosa si mescolavano i colori nella pittura a tempera?",["Tuorlo d'uovo","Olio","Latte","Miele"],0,"Da qui il nome: tempera all'uovo."],
@@ -690,7 +711,7 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
-    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg></details></div>
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details></div>
     <p class="eyebrow">Tappa ${R[i]} di ${R[STOPS.length-1]}</p>
     <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     <div class="scene">${scene(s.scene)}</div>${s.where?`<div class="where"><b>Dove trovarlo</b> ${esc(s.where)}</div>`:""}
@@ -825,7 +846,7 @@ function renderAlbum(){
 }
 
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -833,6 +854,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){

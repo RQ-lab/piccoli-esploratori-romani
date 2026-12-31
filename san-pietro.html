@@ -1,4 +1,27 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Avventura a San Pietro</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}#miniMap,#area{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+#miniMap text,#area text{font-family:var(--display);font-size:9px;fill:var(--ink)}
+#miniMap .stop text{text-anchor:middle;font-size:8px}
+#miniMap .stop.done text{fill:var(--on-sun)}
+#miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
+.sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
+</style></head><body><title>Avventura a San Pietro</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -132,6 +155,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><a href="./roma.html">Roma</a> <span aria-hidden="true">›</span> <b aria-current="page">San Pietro</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden><div class="wrap"><h1>La mappa del tour</h1><p id="gpsMsg" class="msg">Tocca una tappa per aprirla, oppure accendi il GPS.</p><svg id="map" viewBox="0 0 300 250" role="img" aria-label="Mappa delle otto tappe"></svg><div class="row"><button id="gpsBtn" class="main">Accendi il GPS</button></div><p class="small">Il pallino azzurro sei tu. Le tappe sono collocate con coordinate approssimative: possono essere spostate di qualche decina di metri. Al chiuso il GPS non è affidabile.</p></div></section>
@@ -327,10 +351,11 @@ function drawMap(){
   $("map").innerHTML=`<path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 5"/>
    <g transform="translate(280 26)"><path d="M0-14L5 5 0 2-5 5z" fill="var(--ink)"/><text y="-17" text-anchor="middle">N</text></g>
    <path d="M12 240h${(m*k).toFixed(1)}" stroke="var(--ink)" stroke-width="2"/><text x="12" y="235">${m} metri</text>
-   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.short)}</text>`).join("")}
-   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
+   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.ml||s.short)}</text>`).join("")}
+   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""} ${i===st.cur?"cur":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
    ${me?`<circle id="meHalo" cx="${me.x}" cy="${me.y}" r="9"/><circle id="me" cx="${me.x}" cy="${me.y}" r="5.5"/>`:""}`;
   $("map").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}});
+  if($("miniMap")){$("miniMap").innerHTML=$("map").innerHTML;$("miniMap").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}})}
 }
 function onPos(p){
   const la=p.coords.latitude,lo=p.coords.longitude,c=Math.cos(la*Math.PI/180),{xy}=mapProj(),[x,y]=xy(la,lo);
@@ -392,7 +417,7 @@ const STOPS=[
   dq:"Qual è lo Stato più piccolo del mondo, e quanto è grande?",
   da:"La Città del Vaticano: meno di mezzo chilometro quadrato. Eppure ha una sua bandiera, i suoi francobolli, una stazione ferroviaria e perfino una farmacia."},
  {n:"L'obelisco",short:"Obelisco",lat:41.90225,lon:12.45725,scene:"sky ground obelisk:160:130 people",snd:"cart",
-  t:"Al centro della piazza c'è un obelisco egizio di granito rosso, alto più di 25 metri. Lo portò a Roma l'imperatore Caligola, nel 37 dopo Cristo, per decorare il suo circo, che sorgeva proprio qui accanto.\nNel 1586 papa Sisto quinto volle spostarlo al centro della piazza. L'architetto Domenico Fontana impiegò circa 900 uomini, 140 cavalli e decine di argani. La leggenda racconta che le corde stavano per cedere, finché un marinaio gridò: acqua alle funi! Bagnate, le corde si accorciarono, e ressero.",
+  t:"Al centro della piazza c'è un obelisco egizio di granito rosso, alto più di 25 metri. Lo portò a Roma l'imperatore Caligola, nel 37 dopo Cristo, per decorare il suo circo, che sorgeva proprio qui accanto.\nNel 1586 papa Sisto V volle spostarlo al centro della piazza. L'architetto Domenico Fontana impiegò circa 900 uomini, 140 cavalli e decine di argani. La leggenda racconta che le corde stavano per cedere, finché un marinaio gridò: acqua alle funi! Bagnate, le corde si accorciarono, e ressero.",
   f:"L'obelisco funziona come l'asta di una meridiana. Cerca per terra i dischi di marmo con i segni dello zodiaco.",
   q:"Perché, secondo la leggenda, bagnare le corde salvò l'obelisco?",o:["La canapa bagnata si accorcia e si tende","L'acqua le rese più scivolose","L'acqua spense un incendio","Le corde bagnate pesano meno"],a:0,
   dq:"Perché a Roma ci sono così tanti obelischi egizi?",
@@ -408,7 +433,7 @@ const STOPS=[
   f:"Sulla porta centrale cerca, in basso, la scena in cui San Pietro viene crocifisso a testa in giù.",
   q:"Se il Giubileo cade di solito ogni 25 anni, quanti ce ne sono in un secolo?",o:["2","4","5","25"],a:1,
   dq:"Perché hanno demolito la vecchia basilica di Costantino?",
-  da:"Dopo più di mille anni era pericolante. Nel 1506 papa Giulio secondo decise di costruirne una nuova, più grande. Ci vollero 120 anni e una dozzina di architetti, tra cui Bramante, Raffaello e Michelangelo."},
+  da:"Dopo più di mille anni era pericolante. Nel 1506 papa Giulio II decise di costruirne una nuova, più grande. Ci vollero 120 anni e una dozzina di architetti, tra cui Bramante, Raffaello e Michelangelo."},
  {n:"La navata",short:"Navata",lat:41.9021,lon:12.4540,scene:"nave",snd:"steps",
   t:"Entra, e fermati. La basilica è lunga 187 metri: è una delle chiese più grandi del mondo. Sul pavimento della navata centrale ci sono delle stelle di bronzo con i nomi di altre grandi chiese: segnano dove arriverebbero, se fossero messe qui dentro.\nGli architetti hanno usato un trucco: tutto è enorme, ma in proporzione. Gli angioletti delle acquasantiere sembrano bambini, e invece sono alti due metri. Così ti accorgi di quanto è grande la chiesa solo guardando le persone.",
   f:"Vicino all'ingresso, a destra, c'è la Pietà di Michelangelo. È l'unica opera che ha firmato: cerca la fascia sul petto di Maria.",
@@ -417,7 +442,7 @@ const STOPS=[
   da:"Si racconta che sentì dei visitatori attribuirla a un altro scultore. Di notte tornò e incise il suo nome sulla fascia. Poi se ne pentì, e non firmò più nulla."},
  {n:"Il baldacchino",short:"Baldacchino",lat:41.9021,lon:12.4534,scene:"baldachin",snd:"sparkle",
   t:"Sopra l'altare del papa si alza il baldacchino di Bernini: quattro colonne tortili di bronzo, alte quasi 30 metri con la copertura, come un palazzo di dieci piani. Bernini lo finì nel 1633.\nSi trova in un punto preciso. Sotto, molti metri più in basso, c'è la tomba di San Pietro, il pescatore della Galilea che, secondo la tradizione, fu crocifisso qui vicino, nel circo di Nerone. Tutta la basilica è costruita intorno a quella tomba.",
-  f:"Sulle colonne cerca le api: sono il simbolo dei Barberini, la famiglia di papa Urbano ottavo.",
+  f:"Sulle colonne cerca le api: sono il simbolo dei Barberini, la famiglia di papa Urbano VIII.",
   q:"Perché l'altare e il baldacchino sono proprio in quel punto?",o:["Perché sotto c'è la tomba di San Pietro","Perché è il centro esatto della piazza","Perché lì entra più luce","Perché lì sorgeva l'obelisco"],a:0,
   dq:"Che cosa vuol dire tortile?",
   da:"Attorcigliato, a spirale, come un cavatappi. Le colonne tortili danno un senso di movimento, tipico del barocco: sembrano avvitarsi verso l'alto."},
@@ -438,11 +463,11 @@ const ROM=[[1506,"MDVI","l'anno in cui cominciò la nuova basilica"],[1626,"MDCX
 const TIMELINE=[["Caligola porta l'obelisco a Roma","37"],["San Pietro viene martirizzato","verso il 64"],["Costantino fa costruire la prima basilica","IV secolo"],["Giulio II fa cominciare la nuova basilica","1506"],["Sisto V fa spostare l'obelisco","1586"],["Viene chiusa la cupola","1590"],["La basilica viene consacrata","1626"],["Bernini completa il colonnato","1667"]];
 const MEM=[["Petrus","Pietro"],["Petra","Pietra"],["Claves","Chiavi"],["Pontifex","Costruttore di ponti"],["Urbs","Città"],["Orbis","Mondo"],["Lux","Luce"],["Angelus","Messaggero"]];
 const MATH=[
- ["Per la nuova basilica ci vollero dal 1506 al 1626. Quanti anni?",["100","110","120","220"],2,"1626 meno 1506 fa 120 anni."],
- ["Per spostare l'obelisco servirono 900 uomini e 140 cavalli. Se un cavallo tira come 7 uomini, a quanti uomini equivalgono i cavalli?",["147","840","980","1040"],2,"140 per 7 fa 980."],
+ ["La nuova basilica di San Pietro fu cominciata nel 1506 e consacrata nel 1626. Quanti anni ci vollero?",["100","110","120","220"],2,"1626 meno 1506 fa 120 anni."],
+ ["Nel 1586, per spostare l'obelisco al centro della piazza, servirono 900 uomini e 140 cavalli. Se un cavallo tira come 7 uomini, a quanti uomini equivalgono i cavalli?",["147","840","980","1040"],2,"140 per 7 fa 980."],
  ["La basilica è lunga 187 metri. Un campo da calcio è lungo circa 105. Di quanti metri la basilica è più lunga?",["72","82","92","292"],1,"187 meno 105 fa 82 metri."],
- ["La cupola ha un diametro di circa 42 metri. Quanto misura, più o meno, il giro intorno alla sua base? Diametro per 3,14.",["Circa 84 metri","Circa 132 metri","Circa 176 metri","Circa 420 metri"],1,"42 per 3,14 fa quasi 132 metri."],
- ["Sul colonnato ci sono 140 statue, alte ciascuna circa 3 metri. Messe una sull'altra, quanto sarebbero alte?",["143 metri","280 metri","420 metri","1400 metri"],2,"140 per 3 fa 420 metri: più di tre volte la cupola."]];
+ ["La cupola di San Pietro ha un diametro di circa 42 metri. Quanto misura, più o meno, il giro intorno alla sua base? Diametro per 3,14.",["Circa 84 metri","Circa 132 metri","Circa 176 metri","Circa 420 metri"],1,"42 per 3,14 fa quasi 132 metri."],
+ ["Sul colonnato di Bernini ci sono 140 statue, alte ciascuna circa 3 metri. Messe una sull'altra, quanto sarebbero alte?",["143 metri","280 metri","420 metri","1400 metri"],2,"140 per 3 fa 420 metri: più di tre volte la cupola."]];
 const QUIZ=[
  ["Chi progettò il colonnato della piazza?",["Gian Lorenzo Bernini","Michelangelo","Bramante","Raffaello"],0,"Lo costruì tra il 1656 e il 1667."],
  ["Chi progettò la cupola?",["Michelangelo","Bernini","Borromini","Brunelleschi"],0,"La completò Giacomo della Porta nel 1590."],
@@ -450,7 +475,7 @@ const QUIZ=[
  ["Da dove viene l'obelisco della piazza?",["Dall'Egitto","Dalla Grecia","Dalla Turchia","Da Cartagine"],0,"Lo portò a Roma Caligola, nel 37 dopo Cristo."],
  ["Quale imperatore fece costruire la prima basilica?",["Costantino","Nerone","Augusto","Traiano"],0,"Durò più di mille anni."],
  ["Ogni quanto si apre, di solito, la Porta Santa?",["Ogni 25 anni","Ogni anno","Ogni 10 anni","Ogni 100 anni"],0,"Negli anni del Giubileo."],
- ["Quale simbolo dei Barberini c'è sul baldacchino?",["Le api","Le aquile","I gigli","Le stelle"],0,"Erano lo stemma della famiglia di papa Urbano ottavo."],
+ ["Quale simbolo dei Barberini c'è sul baldacchino?",["Le api","Le aquile","I gigli","Le stelle"],0,"Erano lo stemma della famiglia di papa Urbano VIII."],
  ["Che mestiere faceva San Pietro?",["Il pescatore","Il soldato","Il falegname","Il pastore"],0,"Veniva dalla Galilea, sul lago di Tiberiade."],
  ["Come si chiama l'arma delle Guardie Svizzere?",["Alabarda","Balestra","Gladio","Giavellotto"],0,"È una lancia con una lama a scure."],
  ["Che cosa annuncia la fumata bianca?",["Che è stato eletto un nuovo papa","Che comincia il Giubileo","Che è Pasqua","Che la basilica è chiusa"],0,"Esce dal comignolo della Cappella Sistina."]];
@@ -539,8 +564,9 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details></div>
     <p class="eyebrow">Tappa ${R[i]} di VIII</p>
-    <h1>${esc(s.n)}</h1>
+    <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     <div class="scene">${scene(s.scene)}</div>
     <div class="row"><button class="main" id="say">Ascolta il racconto</button><button id="snd">Fai il suono</button></div>
     <div class="talk"><div class="mascot">${MASCOT.ok}<span>Cesarino</span></div><div class="balloon">${s.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
@@ -557,6 +583,7 @@ function renderStop(){
       <label class="filebtn"><input type="file" accept="image/*" id="fotoIn" hidden>Aggiungi una foto</label><p class="msg" id="fotoMsg"></p><div class="thumbs" id="fotoList"></div></div>
     <div class="row">${i>0?'<button id="prev">Indietro</button>':""}<button id="next" class="main">${i<7?"Prossima tappa":"Vai all'album"}</button></div>
   </div>`;
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.j));{const c=$("chips"),o=c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2}$("miniBox").ontoggle=()=>{st.mini=$("miniBox").open;save()};drawMap();
   $("say").onclick=e=>speak(i,e.currentTarget);
   $("snd").onclick=()=>{sound(s.snd);burst(ONO[s.snd]||"BOOM!",$("vGiro").querySelector(".scene"))};
   vz.forEach((v,j)=>renderViz(v,$("viz"+j)));
@@ -672,7 +699,7 @@ function renderAlbum(){
 }
 
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -680,6 +707,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){

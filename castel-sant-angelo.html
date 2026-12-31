@@ -1,4 +1,27 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Avventura a Castel Sant'Angelo</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}#miniMap,#area{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+#miniMap text,#area text{font-family:var(--display);font-size:9px;fill:var(--ink)}
+#miniMap .stop text{text-anchor:middle;font-size:8px}
+#miniMap .stop.done text{fill:var(--on-sun)}
+#miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
+.sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
+</style></head><body><title>Avventura a Castel Sant'Angelo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -132,6 +155,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><a href="./roma.html">Roma</a> <span aria-hidden="true">›</span> <b aria-current="page">Castel Sant'Angelo</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden><div class="wrap"><h1>La mappa del tour</h1><p id="gpsMsg" class="msg">Tocca una tappa per aprirla, oppure accendi il GPS.</p><svg id="map" viewBox="0 0 300 250" role="img" aria-label="Mappa delle otto tappe"></svg><div class="row"><button id="gpsBtn" class="main">Accendi il GPS</button></div><p class="small">Il pallino azzurro sei tu. Le tappe sono collocate con coordinate approssimative: possono essere spostate di qualche decina di metri. Al chiuso il GPS non è affidabile.</p></div></section>
@@ -327,10 +351,11 @@ function drawMap(){
   $("map").innerHTML=`<path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 5"/>
    <g transform="translate(280 26)"><path d="M0-14L5 5 0 2-5 5z" fill="var(--ink)"/><text y="-17" text-anchor="middle">N</text></g>
    <path d="M12 240h${(m*k).toFixed(1)}" stroke="var(--ink)" stroke-width="2"/><text x="12" y="235">${m} metri</text>
-   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.short)}</text>`).join("")}
-   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
+   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.ml||s.short)}</text>`).join("")}
+   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""} ${i===st.cur?"cur":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
    ${me?`<circle id="meHalo" cx="${me.x}" cy="${me.y}" r="9"/><circle id="me" cx="${me.x}" cy="${me.y}" r="5.5"/>`:""}`;
   $("map").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}});
+  if($("miniMap")){$("miniMap").innerHTML=$("map").innerHTML;$("miniMap").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}})}
 }
 function onPos(p){
   const la=p.coords.latitude,lo=p.coords.longitude,c=Math.cos(la*Math.PI/180),{xy}=mapProj(),[x,y]=xy(la,lo);
@@ -404,11 +429,11 @@ const STOPS=[
   dq:"Che cos'è un'epidemia?",
   da:"È una malattia che si diffonde in fretta e colpisce moltissime persone nello stesso periodo. La peste ne ha causate tante nella storia; oggi i medici le combattono con vaccini, farmaci e regole di igiene."},
  {n:"Il Passetto di Borgo",short:"Il Passetto",lat:41.9036,lon:12.4648,scene:"sky passetto",snd:"steps",
-  t:"Dal castello parte un lungo muro che arriva fino al Vaticano. In cima c'è un corridoio, il Passetto di Borgo, lungo circa 800 metri: fu sistemato alla fine del Duecento come via di fuga per i papi.\nE servì davvero. Nel 1494 lo usò papa Alessandro sesto, quando arrivò l'esercito del re di Francia. Nel 1527, durante il Sacco di Roma, papa Clemente settimo corse lungo il Passetto mentre le Guardie Svizzere combattevano per coprirgli la fuga. Nel castello resistette per mesi.",
+  t:"Dal castello parte un lungo muro che arriva fino al Vaticano. In cima c'è un corridoio, il Passetto di Borgo, lungo circa 800 metri: fu sistemato alla fine del Duecento come via di fuga per i papi.\nE servì davvero. Nel 1494 lo usò papa Alessandro VI, quando arrivò l'esercito del re di Francia. Nel 1527, durante il Sacco di Roma, papa Clemente VII corse lungo il Passetto mentre le Guardie Svizzere combattevano per coprirgli la fuga. Nel castello resistette per mesi.",
   f:"Segui con lo sguardo il muro che va verso San Pietro: riesci a vedere le finestrelle del corridoio?",
   q:"A che cosa serviva il Passetto di Borgo?",o:["A far fuggire il papa dal Vaticano al castello","A portare l'acqua al castello","A far fare la guardia sul fiume","A portare le merci al mercato"],a:0,
   dq:"Che cosa fu il Sacco di Roma del 1527?",
-  da:"L'esercito dell'imperatore Carlo quinto, con molti mercenari che da mesi non ricevevano la paga, entrò a Roma e la saccheggiò per settimane. Fu uno dei momenti più terribili nella storia della città."},
+  da:"L'esercito dell'imperatore Carlo V, con molti mercenari che da mesi non ricevevano la paga, entrò a Roma e la saccheggiò per settimane. Fu uno dei momenti più terribili nella storia della città."},
  {n:"Le prigioni",short:"Prigioni",lat:41.90305,lon:12.4661,scene:"cell",snd:"drip",
   t:"Il castello fu anche una prigione, una delle più temute. Nelle celle finirono nemici dei papi, ribelli e criminali. Tra i prigionieri più famosi ci fu Benvenuto Cellini, orafo e scultore, che nel 1538 riuscì a evadere calandosi dalle mura con delle lenzuola annodate. Cadde, si ruppe una gamba, e fu ripreso.\nCi fu rinchiuso anche il filosofo Giordano Bruno, che fu poi condannato a morte dall'Inquisizione nel 1600 per le sue idee. Oggi il castello è un museo, e alcune celle si possono visitare.",
   f:"Se le celle sono aperte, guarda quanto sono piccole le finestre. Quanta luce poteva entrare?",
@@ -416,7 +441,7 @@ const STOPS=[
   dq:"Perché Giordano Bruno fu condannato?",
   da:"Per le sue idee: diceva, tra le altre cose, che l'universo è infinito e pieno di altri mondi. L'Inquisizione le considerava contrarie alla fede. Oggi in Campo de' Fiori c'è una sua statua, simbolo della libertà di pensiero."},
  {n:"Ponte Sant'Angelo",short:"Il ponte",lat:41.9019,lon:12.4664,scene:"sky bridge",snd:"splash",
-  t:"Davanti al castello c'è il ponte più elegante di Roma. Lo fece costruire Adriano, insieme al mausoleo, per collegarlo alla città: si chiamava ponte Elio. Le arcate centrali sono ancora quelle romane.\nNel Seicento papa Clemente nono chiese a Bernini di decorarlo. Ne nacquero dieci angeli di marmo, ognuno con un oggetto della Passione di Cristo: la croce, la corona di spine, i chiodi. Bernini ne scolpì due di persona, ma erano così belli che non furono lasciati all'aperto: oggi sono in una chiesa, e sul ponte ci sono delle copie.",
+  t:"Davanti al castello c'è il ponte più elegante di Roma. Lo fece costruire Adriano, insieme al mausoleo, per collegarlo alla città: si chiamava ponte Elio. Le arcate centrali sono ancora quelle romane.\nNel Seicento papa Clemente IX chiese a Bernini di decorarlo. Ne nacquero dieci angeli di marmo, ognuno con un oggetto della Passione di Cristo: la croce, la corona di spine, i chiodi. Bernini ne scolpì due di persona, ma erano così belli che non furono lasciati all'aperto: oggi sono in una chiesa, e sul ponte ci sono delle copie.",
   f:"Conta gli angeli sul ponte, e prova a riconoscere che cosa tiene in mano ciascuno.",
   q:"Perché i due angeli scolpiti da Bernini non sono sul ponte?",o:["Erano troppo belli per lasciarli alle intemperie","Sono caduti nel fiume","Sono stati rubati","Non furono mai finiti"],a:0,
   dq:"Perché i pellegrini attraversavano proprio questo ponte?",
@@ -434,14 +459,14 @@ const STOPS=[
   dq:"Che differenza c'è tra un'opera lirica e un musical?",
   da:"Nell'opera lirica quasi tutto è cantato, con un'orchestra e voci impostate per arrivare in fondo al teatro senza microfono. Nel musical si alternano parti parlate, canzoni e balli, e si usano i microfoni."}
 ];
-const ROM=[[123,"CXXIII","l'anno, più o meno, di inizio del mausoleo"],[139,"CXXXIX","l'anno in cui fu finito"],[590,"DXC","l'anno della peste e dell'angelo"],[1527,"MDXXVII","l'anno del Sacco di Roma"],[1538,"MDXXXVIII","l'anno della fuga di Cellini"],[10,"X","gli angeli sul ponte"],[1900,"MCM","l'anno di Tosca"],[1494,"MCDXCIV","l'anno della prima fuga lungo il Passetto"]];
+const ROM=[[123,"CXXIII","l'anno, più o meno, di inizio del mausoleo"],[139,"CXXXIX","l'anno in cui fu finito il mausoleo"],[590,"DXC","l'anno della peste e dell'angelo"],[1527,"MDXXVII","l'anno del Sacco di Roma"],[1538,"MDXXXVIII","l'anno della fuga di Cellini"],[10,"X","gli angeli sul ponte"],[1900,"MCM","l'anno di Tosca"],[1494,"MCDXCIV","l'anno della prima fuga lungo il Passetto"]];
 const TIMELINE=[["Adriano comincia il suo mausoleo","verso il 123"],["Viene sepolto qui l'imperatore Caracalla","217"],["I difensori lanciano le statue sui Goti","537"],["Gregorio Magno vede l'angelo","590"],["Viene sistemato il Passetto di Borgo","fine del Duecento"],["Clemente VII si rifugia nel castello","1527"],["Gli angeli di Bernini arrivano sul ponte","verso il 1670"],["Puccini ambienta qui Tosca","1900"]];
 const MEM=[["Angelus","Messaggero"],["Pons","Ponte"],["Gladius","Spada"],["Carcer","Prigione"],["Pestis","Peste"],["Murus","Muro"],["Sepulcrum","Tomba"],["Castellum","Fortezza"]];
 const MATH=[
- ["Il mausoleo fu cominciato verso il 123 e finito nel 139. Quanti anni di lavori?",["6","16","26","139"],1,"139 meno 123 fa 16 anni."],
- ["Se il papa percorse gli 800 metri del Passetto a 4 metri al secondo, quanto impiegò?",["20 secondi","3 minuti e 20 secondi","8 minuti","32 minuti"],1,"800 diviso 4 fa 200 secondi: 3 minuti e 20."],
+ ["Il mausoleo di Adriano fu cominciato verso il 123 e finito nel 139. Quanti anni durarono i lavori?",["6","16","26","139"],1,"139 meno 123 fa 16 anni."],
+ ["Nel 1527 papa Clemente VII fuggì dal Vaticano al castello lungo il Passetto, un corridoio di circa 800 metri. Se avesse corso a 4 metri al secondo, quanto avrebbe impiegato?",["20 secondi","3 minuti e 20 secondi","8 minuti","32 minuti"],1,"800 diviso 4 fa 200 secondi: 3 minuti e 20."],
  ["La base quadrata del mausoleo aveva il lato di circa 89 metri. Quanto misurava il suo perimetro?",["178 metri","356 metri","445 metri","7921 metri"],1,"89 per 4 fa 356 metri."],
- ["Dal 590, anno della peste, al 1900, anno di Tosca: quanti anni?",["1210","1310","1410","2490"],1,"1900 meno 590 fa 1310 anni."],
+ ["Nel 590, durante la peste, si racconta che sul castello apparve l'angelo. Nel 1900 il castello diventò la scena dell'opera Tosca. Quanti anni passarono tra i due fatti?",["1210","1310","1410","2490"],1,"1900 meno 590 fa 1310 anni."],
  ["Il cilindro del mausoleo ha un diametro di circa 64 metri. Quanto misura, più o meno, la sua circonferenza? Diametro per 3,14.",["Circa 128 metri","Circa 200 metri","Circa 320 metri","Circa 400 metri"],1,"64 per 3,14 fa circa 201 metri."]];
 const QUIZ=[
  ["Quale imperatore fece costruire il mausoleo?",["Adriano","Augusto","Nerone","Traiano"],0,"Lo stesso che ricostruì il Pantheon."],
@@ -539,8 +564,9 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details></div>
     <p class="eyebrow">Tappa ${R[i]} di VIII</p>
-    <h1>${esc(s.n)}</h1>
+    <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     <div class="scene">${scene(s.scene)}</div>
     <div class="row"><button class="main" id="say">Ascolta il racconto</button><button id="snd">Fai il suono</button></div>
     <div class="talk"><div class="mascot">${MASCOT.ok}<span>Cesarino</span></div><div class="balloon">${s.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
@@ -557,6 +583,7 @@ function renderStop(){
       <label class="filebtn"><input type="file" accept="image/*" id="fotoIn" hidden>Aggiungi una foto</label><p class="msg" id="fotoMsg"></p><div class="thumbs" id="fotoList"></div></div>
     <div class="row">${i>0?'<button id="prev">Indietro</button>':""}<button id="next" class="main">${i<7?"Prossima tappa":"Vai all'album"}</button></div>
   </div>`;
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.j));{const c=$("chips"),o=c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2}$("miniBox").ontoggle=()=>{st.mini=$("miniBox").open;save()};drawMap();
   $("say").onclick=e=>speak(i,e.currentTarget);
   $("snd").onclick=()=>{sound(s.snd);burst(ONO[s.snd]||"BOOM!",$("vGiro").querySelector(".scene"))};
   vz.forEach((v,j)=>renderViz(v,$("viz"+j)));
@@ -672,7 +699,7 @@ function renderAlbum(){
 }
 
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -680,6 +707,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){

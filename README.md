@@ -13,6 +13,8 @@ Sito: https://rq-lab.github.io/piccoli-esploratori-romani/
 - `lib/tesseract/`: i file per leggere i cartelli con la fotocamera (usati dal tour di Ercolano).
 - `foto/`: le foto caricate dal telefono, se si usa la funzione di caricamento.
 
+Tutte le pagine hanno in alto la stessa barra: il pulsante **Inizio** riporta alla pagina principale, al centro c'è il percorso (per esempio Roma › Colosseo, Firenze › Uffizi) e a destra il pulsante **GPS**. Nei tour il GPS mostra il pallino azzurro sulla mappa delle tappe, in cima a ogni tappa; nella pagina principale e in quella di Roma indica la città o il tour più vicino.
+
 ## Aggiungere una nuova città
 
 1. Pubblicare la pagina del nuovo tour (per esempio `pompei.html`).

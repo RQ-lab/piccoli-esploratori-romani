@@ -1,4 +1,27 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Avventura al Pantheon</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}#miniMap,#area{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+#miniMap text,#area text{font-family:var(--display);font-size:9px;fill:var(--ink)}
+#miniMap .stop text{text-anchor:middle;font-size:8px}
+#miniMap .stop.done text{fill:var(--on-sun)}
+#miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
+.sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
+</style></head><body><title>Avventura al Pantheon</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -132,6 +155,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><a href="./roma.html">Roma</a> <span aria-hidden="true">›</span> <b aria-current="page">Pantheon</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden><div class="wrap"><h1>La mappa del tour</h1><p id="gpsMsg" class="msg">Tocca una tappa per aprirla, oppure accendi il GPS.</p><svg id="map" viewBox="0 0 300 250" role="img" aria-label="Mappa delle otto tappe"></svg><div class="row"><button id="gpsBtn" class="main">Accendi il GPS</button></div><p class="small">Il pallino azzurro sei tu. Le tappe sono collocate con coordinate approssimative: possono essere spostate di qualche decina di metri. Al chiuso il GPS non è affidabile.</p></div></section>
@@ -327,10 +351,11 @@ function drawMap(){
   $("map").innerHTML=`<path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 5"/>
    <g transform="translate(280 26)"><path d="M0-14L5 5 0 2-5 5z" fill="var(--ink)"/><text y="-17" text-anchor="middle">N</text></g>
    <path d="M12 240h${(m*k).toFixed(1)}" stroke="var(--ink)" stroke-width="2"/><text x="12" y="235">${m} metri</text>
-   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.short)}</text>`).join("")}
-   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
+   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.ml||s.short)}</text>`).join("")}
+   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""} ${i===st.cur?"cur":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
    ${me?`<circle id="meHalo" cx="${me.x}" cy="${me.y}" r="9"/><circle id="me" cx="${me.x}" cy="${me.y}" r="5.5"/>`:""}`;
   $("map").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}});
+  if($("miniMap")){$("miniMap").innerHTML=$("map").innerHTML;$("miniMap").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}})}
 }
 function onPos(p){
   const la=p.coords.latitude,lo=p.coords.longitude,c=Math.cos(la*Math.PI/180),{xy}=mapProj(),[x,y]=xy(la,lo);
@@ -411,7 +436,7 @@ const STOPS=[
   dq:"Perché far arrivare le colonne dall'Egitto, quando in Italia c'era il marmo?",
   da:"Per mostrare la potenza dell'impero: solo chi comandava su tutto il Mediterraneo poteva permettersi colonne intere di granito egiziano. Era un lusso, e tutti dovevano accorgersene."},
  {n:"Le porte di bronzo",short:"Le porte",lat:41.8987,lon:12.4769,scene:"bronzedoor",snd:"fire",
-  t:"Le due grandi porte sono di bronzo, alte più di 7 metri. Sono antichissime, di età romana, e girano ancora sui loro cardini.\nAnche il soffitto del portico era di bronzo. Nel 1625 papa Urbano ottavo Barberini lo fece fondere, per ricavarne cannoni. I romani non la presero bene, e nacque una battuta rimasta famosa: quello che non fecero i barbari, lo fecero i Barberini.",
+  t:"Le due grandi porte sono di bronzo, alte più di 7 metri. Sono antichissime, di età romana, e girano ancora sui loro cardini.\nAnche il soffitto del portico era di bronzo. Nel 1625 papa Urbano VIII Barberini lo fece fondere, per ricavarne cannoni. I romani non la presero bene, e nacque una battuta rimasta famosa: quello che non fecero i barbari, lo fecero i Barberini.",
   f:"Entrando, guarda in alto nel portico: oggi le travi sono di legno.",
   q:"Che cosa significa la battuta sui barbari e i Barberini?",o:["Che il papa aveva danneggiato Roma più degli invasori","Che i Barberini erano stranieri","Che i barbari erano amici del papa","Che il bronzo era stato rubato dai barbari"],a:0,
   dq:"Che cos'era Pasquino, la statua parlante?",
@@ -435,21 +460,21 @@ const STOPS=[
   dq:"Che differenza c'è tra un cerchio e una sfera?",
   da:"Il cerchio è piatto, come una moneta; la sfera è un solido, come un pallone. Se fai ruotare un cerchio intorno al suo diametro, ottieni una sfera."},
  {n:"Le tombe",short:"Le tombe",lat:41.8986,lon:12.4766,scene:"tomb",snd:"bell",
-  t:"Da quando è una chiesa, il Pantheon ospita anche delle tombe. La più visitata è quella di Raffaello, il grande pittore, morto nel 1520 a soli 37 anni. Sulla tomba c'è una frase in latino che dice, più o meno: qui giace Raffaello; la natura, finché visse, temette di essere superata da lui.\nCi sono anche i primi due re d'Italia, Vittorio Emanuele secondo e Umberto primo, con la regina Margherita. Sì, proprio quella della pizza.",
+  t:"Da quando è una chiesa, il Pantheon ospita anche delle tombe. La più visitata è quella di Raffaello, il grande pittore, morto nel 1520 a soli 37 anni. Sulla tomba c'è una frase in latino che dice, più o meno: qui giace Raffaello; la natura, finché visse, temette di essere superata da lui.\nCi sono anche i primi due re d'Italia, Vittorio Emanuele II e Umberto I, con la regina Margherita. Sì, proprio quella della pizza.",
   f:"Cerca la tomba di Raffaello: è sotto una statua della Madonna.",
   q:"Raffaello morì nel 1520, a 37 anni. In che anno era nato?",o:["1473","1483","1493","1557"],a:1,
   dq:"Che cosa c'entra la regina Margherita con la pizza?",
   da:"Si racconta che nel 1889, a Napoli, un pizzaiolo preparò in suo onore una pizza con i colori della bandiera: pomodoro rosso, mozzarella bianca e basilico verde. E la chiamò Margherita."}
 ];
-const ROM=[[27,"XXVII","l'anno avanti Cristo del primo Pantheon"],[125,"CXXV","l'anno, più o meno, di quello di Adriano"],[609,"DCIX","l'anno in cui divenne una chiesa"],[16,"XVI","le colonne del pronao"],[43,"XLIII","i metri del diametro della cupola"],[28,"XXVIII","i cassettoni di ogni fila"],[1520,"MDXX","l'anno in cui morì Raffaello"],[1625,"MDCXXV","l'anno in cui fu fuso il bronzo del portico"]];
+const ROM=[[27,"XXVII","l'anno avanti Cristo del primo Pantheon"],[125,"CXXV","l'anno, più o meno, del Pantheon di Adriano"],[609,"DCIX","l'anno in cui divenne una chiesa"],[16,"XVI","le colonne del pronao"],[43,"XLIII","i metri del diametro della cupola"],[28,"XXVIII","i cassettoni di ogni fila"],[1520,"MDXX","l'anno in cui morì Raffaello"],[1625,"MDCXXV","l'anno in cui fu fuso il bronzo del portico"]];
 const TIMELINE=[["Romolo fonda Roma, secondo la leggenda","753 a.C."],["Agrippa costruisce il primo Pantheon","27 a.C."],["Un incendio distrugge l'edificio di Agrippa","80"],["Adriano fa ricostruire il Pantheon","verso il 125"],["Il Pantheon diventa una chiesa","609"],["Muore Raffaello","1520"],["Urbano VIII fa fondere il bronzo del portico","1625"],["Vittorio Emanuele II viene sepolto qui","1878"]];
 const MEM=[["Oculus","Occhio"],["Fecit","Fece"],["Deus","Dio"],["Caelum","Cielo"],["Sol","Sole"],["Pluvia","Pioggia"],["Ianua","Porta"],["Rotundus","Rotondo"]];
 const MATH=[
- ["Dal Pantheon di Adriano, nel 125, al 2026: quanti anni?",["1801","1901","2001","2151"],1,"2026 meno 125 fa 1901 anni."],
- ["Una colonna pesa 60 tonnellate, un elefante africano circa 6. A quanti elefanti corrisponde una colonna?",["6","10","36","66"],1,"60 diviso 6 fa 10 elefanti."],
- ["L'oculo è largo circa 9 metri. Quanto misura la sua circonferenza? Diametro per 3,14.",["Circa 18 metri","Circa 28 metri","Circa 63 metri","Circa 81 metri"],1,"9 per 3,14 fa poco più di 28 metri."],
- ["Immagina un viaggio di 4000 chilometri per ogni colonna. Le colonne sono 16: quanti chilometri in tutto?",["4016","6400","64 000","640 000"],2,"4000 per 16 fa 64 000 chilometri: più di un giro e mezzo della Terra."],
- ["La cupola è spessa circa 6 metri in basso e un metro e mezzo in alto. Quante volte è più spessa in basso?",["2","4","6","9"],1,"6 diviso 1,5 fa 4."]];
+ ["Il Pantheon di Adriano fu finito verso il 125. Quanti anni sono passati fino al 2026?",["1801","1901","2001","2151"],1,"2026 meno 125 fa 1901 anni."],
+ ["Ogni colonna del portico del Pantheon pesa circa 60 tonnellate, un elefante africano circa 6. A quanti elefanti corrisponde una colonna?",["6","10","36","66"],1,"60 diviso 6 fa 10 elefanti."],
+ ["L'oculo, il grande foro in cima alla cupola, è largo circa 9 metri. Quanto misura la sua circonferenza? Diametro per 3,14.",["Circa 18 metri","Circa 28 metri","Circa 63 metri","Circa 81 metri"],1,"9 per 3,14 fa poco più di 28 metri."],
+ ["Le 16 colonne del portico arrivarono dall'Egitto. Immagina un viaggio di 4000 chilometri per ogni colonna: quanti chilometri in tutto?",["4016","6400","64 000","640 000"],2,"4000 per 16 fa 64 000 chilometri: più di un giro e mezzo della Terra."],
+ ["La cupola del Pantheon è spessa circa 6 metri in basso e un metro e mezzo in alto. Quante volte è più spessa in basso?",["2","4","6","9"],1,"6 diviso 1,5 fa 4."]];
 const QUIZ=[
  ["Che cosa significa Pantheon?",["Tempio di tutti gli dèi","Casa del sole","Grande cupola","Tomba dei re"],0,"È una parola greca."],
  ["Di chi è il nome scritto sul frontone?",["Marco Agrippa","Adriano","Augusto","Raffaello"],0,"Anche se l'edificio di oggi è di Adriano."],
@@ -546,8 +571,9 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details></div>
     <p class="eyebrow">Tappa ${R[i]} di VIII</p>
-    <h1>${esc(s.n)}</h1>
+    <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     <div class="scene">${scene(s.scene)}</div>
     <div class="row"><button class="main" id="say">Ascolta il racconto</button><button id="snd">Fai il suono</button></div>
     <div class="talk"><div class="mascot">${MASCOT.ok}<span>Cesarino</span></div><div class="balloon">${s.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
@@ -564,6 +590,7 @@ function renderStop(){
       <label class="filebtn"><input type="file" accept="image/*" id="fotoIn" hidden>Aggiungi una foto</label><p class="msg" id="fotoMsg"></p><div class="thumbs" id="fotoList"></div></div>
     <div class="row">${i>0?'<button id="prev">Indietro</button>':""}<button id="next" class="main">${i<7?"Prossima tappa":"Vai all'album"}</button></div>
   </div>`;
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.j));{const c=$("chips"),o=c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2}$("miniBox").ontoggle=()=>{st.mini=$("miniBox").open;save()};drawMap();
   $("say").onclick=e=>speak(i,e.currentTarget);
   $("snd").onclick=()=>{sound(s.snd);burst(ONO[s.snd]||"BOOM!",$("vGiro").querySelector(".scene"))};
   vz.forEach((v,j)=>renderViz(v,$("viz"+j)));
@@ -679,7 +706,7 @@ function renderAlbum(){
 }
 
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -687,6 +714,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){

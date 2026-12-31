@@ -1,4 +1,27 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Avventura all'Altare della Patria</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}#miniMap,#area{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+#miniMap text,#area text{font-family:var(--display);font-size:9px;fill:var(--ink)}
+#miniMap .stop text{text-anchor:middle;font-size:8px}
+#miniMap .stop.done text{fill:var(--on-sun)}
+#miniMap .lbl{font-size:8px;text-anchor:middle;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.navtop{margin:0 0 12px}.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-width:42px;min-height:42px;height:42px;padding:0 8px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:.8rem;box-shadow:none;line-height:1}.chip.ok{background:var(--sun);color:var(--on-sun)}.chip.on{background:var(--brick);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--brick)}details.mini{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 8px}details.mini summary{font-weight:800;cursor:pointer;padding:2px 0}#miniMap{width:100%;height:230px;border:0;margin-top:4px}.stop.cur circle{fill:var(--brick);stroke:var(--ink)}#map .stop.cur text,#miniMap .stop.cur text{fill:#fff}
+.sala{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.92rem;color:var(--soft);font-weight:700}.sala b{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--on-sun);font-size:1.05rem;letter-spacing:.02em;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- barra in alto (uguale su tutte le pagine) ---------- */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.topbar.page{position:sticky;top:0;margin:calc(-20px - env(safe-area-inset-top,0px)) -16px 0}
+.topbar .home,.topbar .gpsTop{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px 0 9px;border:2.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;line-height:1;text-decoration:none;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.topbar .home{background:var(--sun);color:var(--on-sun)}
+.topbar .gpsTop{background:var(--card);color:var(--ink)}
+.topbar .gpsTop.on{background:var(--water,#1787A8);color:var(--card)}.topbar .gpsTop.on svg{animation:tbblink 1.6s ease-in-out infinite}@keyframes tbblink{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.topbar .gpsTop.on svg{animation:none}}
+.topbar .home:active,.topbar .gpsTop:active{transform:translate(2px,2px);box-shadow:none}
+.topbar svg{width:18px;height:18px;flex:0 0 auto}
+.topbar .crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--soft)}
+.topbar .crumb a{color:var(--ink);text-underline-offset:3px}
+.topbar .crumb b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 14px;background:var(--ink);color:var(--card);border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--sun)}
+.toast[hidden]{display:none}
+@media (max-width:370px){.topbar .home span{display:none}.topbar .home{padding:0 10px}}
+</style></head><body><title>Avventura all'Altare della Patria</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <style>
 /* Layout: app a schermo intero, una tappa per volta, barra a quattro schede in basso (Giro, Mappa, Sfide, Album) */
@@ -132,6 +155,7 @@ body{background-color:var(--bg);background-image:radial-gradient(color-mix(in sr
 @media (prefers-reduced-motion: reduce){.burst{animation:none;opacity:1}}
 </style>
 
+<header class="topbar" id="topbar"><a class="home" href="./" aria-label="Inizio: la pagina principale con tutte le città"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Inizio</span></a><div class="crumb" role="navigation" aria-label="Dove ti trovi nel sito"><a href="./roma.html">Roma</a> <span aria-hidden="true">›</span> <b aria-current="page">Altare della Patria</b></div><button class="gpsTop" id="gpsTop" type="button" aria-pressed="false" aria-label="Accendi o spegni il GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>GPS</span></button></header>
 <main><div class="wrap">
   <section id="vGiro"></section>
   <section id="vMappa" hidden><div class="wrap"><h1>La mappa del tour</h1><p id="gpsMsg" class="msg">Tocca una tappa per aprirla, oppure accendi il GPS.</p><svg id="map" viewBox="0 0 300 250" role="img" aria-label="Mappa delle otto tappe"></svg><div class="row"><button id="gpsBtn" class="main">Accendi il GPS</button></div><p class="small">Il pallino azzurro sei tu. Le tappe sono collocate con coordinate approssimative: possono essere spostate di qualche decina di metri. Al chiuso il GPS non è affidabile.</p></div></section>
@@ -327,10 +351,11 @@ function drawMap(){
   $("map").innerHTML=`<path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 5"/>
    <g transform="translate(280 26)"><path d="M0-14L5 5 0 2-5 5z" fill="var(--ink)"/><text y="-17" text-anchor="middle">N</text></g>
    <path d="M12 240h${(m*k).toFixed(1)}" stroke="var(--ink)" stroke-width="2"/><text x="12" y="235">${m} metri</text>
-   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.short)}</text>`).join("")}
-   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
+   ${STOPS.map((s,i)=>`<text class="lbl" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+(i%2?-14:20)).toFixed(1)}">${esc(s.ml||s.short)}</text>`).join("")}
+   ${STOPS.map((s,i)=>`<g class="stop ${st.done.includes(i)?"done":""} ${i===next?"next":""} ${i===st.cur?"cur":""}" data-i="${i}" tabindex="0" role="button" aria-label="Tappa ${R[i]}, ${esc(s.short)}"><circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="10"/><text x="${pts[i][0].toFixed(1)}" y="${(pts[i][1]+3).toFixed(1)}">${R[i]}</text></g>`).join("")}
    ${me?`<circle id="meHalo" cx="${me.x}" cy="${me.y}" r="9"/><circle id="me" cx="${me.x}" cy="${me.y}" r="5.5"/>`:""}`;
   $("map").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}});
+  if($("miniMap")){$("miniMap").innerHTML=$("map").innerHTML;$("miniMap").querySelectorAll(".stop").forEach(g=>{g.onclick=()=>go(+g.dataset.i);g.onkeydown=e=>{if(e.key==="Enter")go(+g.dataset.i)}})}
 }
 function onPos(p){
   const la=p.coords.latitude,lo=p.coords.longitude,c=Math.cos(la*Math.PI/180),{xy}=mapProj(),[x,y]=xy(la,lo);
@@ -386,7 +411,7 @@ const SITE={key:"vittoriano",lat:41.8947,lon:12.4830,diploma:"Guida dell'Altare 
 const STOPS=[
  {n:"Il Vittoriano",short:"Arrivo",lat:41.8956,lon:12.4827,scene:"sky sun ground vittoriano people",snd:"fanfare",
   viz:scaleViz("Il Vittoriano a confronto",[["Tu",1.4,"Questo sei tu, alla stessa scala."],["La statua del re",12,"Solo cavallo e cavaliere."],["Il Colosseo",48,"Quasi 50 metri."],["Il Vittoriano",81,"Con le quadrighe in cima."],["La cupola di San Pietro",133,"L'unica che lo supera, in centro."]]),
-  t:"Questo gigantesco monumento bianco si chiama Vittoriano, perché è dedicato a Vittorio Emanuele secondo, il primo re dell'Italia unita. Fu cominciato nel 1885, inaugurato nel 1911, per i cinquant'anni dell'unità, e finito solo nel 1935.\nÈ largo 135 metri, e alto 81 con le statue in cima. Per fargli posto fu demolito un intero quartiere medievale. I romani non l'hanno mai amato del tutto, e gli hanno dato soprannomi scherzosi: la macchina da scrivere, la torta nuziale.",
+  t:"Questo gigantesco monumento bianco si chiama Vittoriano, perché è dedicato a Vittorio Emanuele II, il primo re dell'Italia unita. Fu cominciato nel 1885, inaugurato nel 1911, per i cinquant'anni dell'unità, e finito solo nel 1935.\nÈ largo 135 metri, e alto 81 con le statue in cima. Per fargli posto fu demolito un intero quartiere medievale. I romani non l'hanno mai amato del tutto, e gli hanno dato soprannomi scherzosi: la macchina da scrivere, la torta nuziale.",
   f:"Guardalo socchiudendo gli occhi: a che cosa somiglia, secondo te? Inventa un tuo soprannome.",
   q:"A chi è dedicato il Vittoriano?",o:["A Vittorio Emanuele II, primo re d'Italia","A una vittoria in battaglia","A Giulio Cesare","A Giuseppe Garibaldi"],a:0,
   dq:"Com'era l'Italia prima del 1861?",
@@ -410,7 +435,7 @@ const STOPS=[
   dq:"Perché è importante ricordare chi è morto in guerra?",
   da:"Per rispetto verso di loro e verso le loro famiglie, e per non dimenticare quanto costa una guerra. Ricordare serve anche a chi viene dopo, per scegliere la pace."},
  {n:"Il re a cavallo",short:"Il cavallo",lat:41.89465,lon:12.48305,scene:"sky bighorse",snd:"neigh",
-  t:"Al centro del monumento c'è la statua equestre di Vittorio Emanuele secondo, in bronzo dorato. È alta 12 metri e lunga 10, e pesa 50 tonnellate. Per fonderla si usò anche il bronzo di vecchi cannoni.\nÈ così grande che, prima di montarla, gli operai della fonderia organizzarono un pranzo dentro la pancia del cavallo: una ventina di persone sedute a tavola. Esiste una fotografia che lo prova.",
+  t:"Al centro del monumento c'è la statua equestre di Vittorio Emanuele II, in bronzo dorato. È alta 12 metri e lunga 10, e pesa 50 tonnellate. Per fonderla si usò anche il bronzo di vecchi cannoni.\nÈ così grande che, prima di montarla, gli operai della fonderia organizzarono un pranzo dentro la pancia del cavallo: una ventina di persone sedute a tavola. Esiste una fotografia che lo prova.",
   f:"Solo i baffi del re sono lunghi più di un metro. Riesci a vederli da qui?",
   q:"La statua pesa 50 tonnellate, un'automobile circa una e mezza. A quante auto corrisponde, più o meno?",o:["Circa 13","Circa 33","Circa 75","Circa 500"],a:1,
   dq:"Come si fa una statua di bronzo così grande?",
@@ -434,18 +459,18 @@ const STOPS=[
   dq:"Che cosa vuol dire vedere a 360 gradi?",
   da:"Vuol dire vedere tutto intorno, in ogni direzione. Un giro completo su sé stessi misura 360 gradi: un quarto di giro ne vale 90, mezzo giro 180."}
 ];
-const ROM=[[1885,"MDCCCLXXXV","l'anno di inizio dei lavori"],[1911,"MCMXI","l'anno dell'inaugurazione"],[1921,"MCMXXI","l'anno del Milite Ignoto"],[1861,"MDCCCLXI","l'anno dell'unità d'Italia"],[81,"LXXXI","i metri di altezza"],[135,"CXXXV","i metri di larghezza"],[16,"XVI","le colonne del portico"],[1935,"MCMXXXV","l'anno in cui il monumento fu finito"]];
+const ROM=[[1885,"MDCCCLXXXV","l'anno di inizio dei lavori"],[1911,"MCMXI","l'anno dell'inaugurazione"],[1921,"MCMXXI","l'anno del Milite Ignoto"],[1861,"MDCCCLXI","l'anno dell'unità d'Italia"],[81,"LXXXI","i metri di altezza del Vittoriano, con le quadrighe"],[135,"CXXXV","i metri di larghezza del Vittoriano"],[16,"XVI","le colonne del portico in cima al Vittoriano"],[1935,"MCMXXXV","l'anno in cui il monumento fu finito"]];
 const TIMELINE=[["Nasce il Regno d'Italia","1861"],["Roma diventa capitale","1871"],["Muore Vittorio Emanuele II","1878"],["Cominciano i lavori del Vittoriano","1885"],["Il monumento viene inaugurato","1911"],["Viene sepolto il Milite Ignoto","1921"],["Vengono collocate le quadrighe","1927"],["L'Italia diventa una Repubblica","1946"]];
 const MEM=[["Patria","Terra dei padri"],["Miles","Soldato"],["Ignotus","Sconosciuto"],["Rex","Re"],["Victoria","Vittoria"],["Libertas","Libertà"],["Unitas","Unità"],["Quadriga","Carro a 4 cavalli"]];
 const MATH=[
- ["Dal 1885 al 1935: quanti anni ci vollero per finire il monumento?",["40","50","60","150"],1,"1935 meno 1885 fa 50 anni."],
- ["La statua pesa 50 tonnellate. Quanti chilogrammi sono?",["500","5000","50 000","500 000"],2,"Una tonnellata vale 1000 chilogrammi: 50 per 1000 fa 50 000."],
- ["Sedici colonne alte 15 metri. Messe una sull'altra, quanto sarebbero alte?",["31 metri","150 metri","240 metri","1500 metri"],2,"16 per 15 fa 240 metri."],
- ["Il monumento è largo 135 metri e alto 81. Quanti metri in più misura in larghezza?",["44","54","64","216"],1,"135 meno 81 fa 54 metri."],
+ ["I lavori del Vittoriano cominciarono nel 1885 e finirono nel 1935. Quanti anni ci vollero?",["40","50","60","150"],1,"1935 meno 1885 fa 50 anni."],
+ ["La statua equestre di Vittorio Emanuele II pesa circa 50 tonnellate. Quanti chilogrammi sono?",["500","5000","50 000","500 000"],2,"Una tonnellata vale 1000 chilogrammi: 50 per 1000 fa 50 000."],
+ ["Il portico in cima al Vittoriano ha sedici colonne, alte circa 15 metri l'una. Messe una sull'altra, quanto sarebbero alte?",["31 metri","150 metri","240 metri","1500 metri"],2,"16 per 15 fa 240 metri."],
+ ["Il Vittoriano è largo 135 metri e alto 81, comprese le quadrighe. Di quanti metri è più largo che alto?",["44","54","64","216"],1,"135 meno 81 fa 54 metri."],
  ["L'unità d'Italia è del 1861, l'inaugurazione del 1911. Quale anniversario si festeggiava?",["Il decimo","Il venticinquesimo","Il cinquantesimo","Il centesimo"],2,"1911 meno 1861 fa 50 anni."]];
 const QUIZ=[
  ["Chi fu l'architetto del Vittoriano?",["Giuseppe Sacconi","Michelangelo","Bernini","Renzo Piano"],0,"Vinse il concorso a trent'anni."],
- ["Di che marmo è fatto?",["Botticino","Travertino","Marmo di Carrara","Granito"],0,"Arriva dalla provincia di Brescia."],
+ ["Di che marmo è fatto il Vittoriano?",["Botticino","Travertino","Marmo di Carrara","Granito"],0,"Arriva dalla provincia di Brescia."],
  ["Chi rappresenta la statua al centro dell'Altare?",["La dea Roma","La Vittoria","Minerva","Venere"],0,"Su fondo d'oro."],
  ["Di quale guerra è il Milite Ignoto?",["Della Prima guerra mondiale","Della Seconda guerra mondiale","Delle guerre puniche","Delle guerre napoleoniche"],0,"Fu sepolto qui nel 1921."],
  ["Chi scelse la salma del Milite Ignoto?",["Maria Bergamas, madre di un caduto","Il re","Il papa","Un generale"],0,"Nella basilica di Aquileia."],
@@ -539,8 +564,9 @@ function renderStop(){
   const i=st.cur,s=STOPS[i],got=st.done.includes(i);
   const opts=shuffle(s.o.map((o,j)=>[o,j])),vz=s.viz?[].concat(s.viz):[];
   $("vGiro").innerHTML=`<div class="wrap">
+    <div class="navtop"><div class="chips" id="chips" role="navigation" aria-label="Vai a una tappa">${STOPS.map((s,j)=>`<button class="chip ${j===i?"on":""} ${st.done.includes(j)?"ok":""}" data-j="${j}" title="${esc(s.short)}${s.sala?" · "+esc(s.sala):""}" aria-label="Tappa ${R[j]}: ${esc(s.short)}${s.sala?", "+esc(s.sala):""}">${R[j]}</button>`).join("")}</div><details class="mini" id="miniBox" ${st.mini===false?"":"open"}><summary>Mappa delle tappe</summary><svg id="miniMap" viewBox="0 0 300 250" role="img" aria-label="Mappa delle tappe: tocca una tappa per aprirla"></svg><p class="small" id="miniMsg" aria-live="polite">${watch!==null?esc($("gpsMsg").textContent):""}</p></details></div>
     <p class="eyebrow">Tappa ${R[i]} di VIII</p>
-    <h1>${esc(s.n)}</h1>
+    <h1>${esc(s.n)}</h1>${s.sala?`<p class="sala"><b>${esc(s.sala)}</b>${s.piano?` <span>${esc(s.piano)}</span>`:""}</p>`:""}
     <div class="scene">${scene(s.scene)}</div>
     <div class="row"><button class="main" id="say">Ascolta il racconto</button><button id="snd">Fai il suono</button></div>
     <div class="talk"><div class="mascot">${MASCOT.ok}<span>Cesarino</span></div><div class="balloon">${s.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
@@ -557,6 +583,7 @@ function renderStop(){
       <label class="filebtn"><input type="file" accept="image/*" id="fotoIn" hidden>Aggiungi una foto</label><p class="msg" id="fotoMsg"></p><div class="thumbs" id="fotoList"></div></div>
     <div class="row">${i>0?'<button id="prev">Indietro</button>':""}<button id="next" class="main">${i<7?"Prossima tappa":"Vai all'album"}</button></div>
   </div>`;
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.j));{const c=$("chips"),o=c.querySelector(".on");if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2}$("miniBox").ontoggle=()=>{st.mini=$("miniBox").open;save()};drawMap();
   $("say").onclick=e=>speak(i,e.currentTarget);
   $("snd").onclick=()=>{sound(s.snd);burst(ONO[s.snd]||"BOOM!",$("vGiro").querySelector(".scene"))};
   vz.forEach((v,j)=>renderViz(v,$("viz"+j)));
@@ -672,7 +699,7 @@ function renderAlbum(){
 }
 
 
-function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap()}
+function gpsOff(msg){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$("gpsBtn").textContent="Accendi il GPS";$("gpsMsg").textContent=msg;drawMap();gpsSync();if($("vMappa").hidden&&msg)toast(msg)}
 $("gpsBtn").onclick=()=>{
   if(watch!==null)return gpsOff("GPS spento. Tocca una tappa per aprirla.");
   if(!navigator.geolocation)return gpsOff("Questo telefono non ha il GPS. Tocca le tappe per orientarti.");
@@ -680,6 +707,13 @@ $("gpsBtn").onclick=()=>{
   try{watch=navigator.geolocation.watchPosition(onPos,err=>gpsOff(err.code===1?"Il GPS non è permesso qui. Apri l'app nel browser del telefono e consenti la posizione, oppure tocca le tappe.":"Non trovo il segnale GPS. Prova all'aperto, oppure tocca le tappe."),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
   catch(e){gpsOff("Il GPS non è disponibile qui. Tocca le tappe per orientarti.")}
 };
+
+/* ---------- barra in alto: GPS sempre a portata di mano ---------- */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("p");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>{e.hidden=true},5000)}
+function gpsSync(){const b=$("gpsTop");if(!b)return;const on=watch!==null;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"GPS acceso: tocca per spegnerlo":"Accendi il GPS");const m=$("miniMsg");if(m)m.textContent=on?$("gpsMsg").textContent:""}
+$("gpsBtn").addEventListener("click",()=>setTimeout(gpsSync,0));
+$("gpsTop").onclick=()=>{const was=watch!==null;$("gpsBtn").click();gpsSync();if(!was&&watch!==null){if(!$("vGiro").hidden&&$("miniBox"))$("miniBox").open=true;toast("GPS acceso: il pallino azzurro sulla mappa delle tappe sei tu.")}};
+new MutationObserver(gpsSync).observe($("gpsMsg"),{childList:true,characterData:true,subtree:true});
 
 /* ---------- schede ---------- */
 function show(v){
